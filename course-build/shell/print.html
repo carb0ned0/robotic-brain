@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+{{FONT_CSS}}
+@page{size:110mm 195mm;margin:9mm 7mm 11mm}
+:root{--ink:#17140f;--muted:#5f5850;--line:#ddd6cc;--orange:#ff5a1f;--orange-d:#b63807;--blue:#1d5bbd;--green:#12804a;--code:#f5f2ee}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:var(--ink);font:9.6pt/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;hyphens:auto}
+h1,h2,h3,h4{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1.1;break-after:avoid;margin:1.1em 0 .4em}
+h1{font-size:20pt;margin-top:0}
+h2{font-size:14.5pt}
+h3{font-size:12pt}
+h4{font-size:10.5pt}
+h2.ltitle{font-size:18pt;margin-top:0}
+.ptoc a{color:inherit}
+p,ul,ol{margin:0 0 .7em}
+li{margin:.15em 0}
+a{color:var(--orange-d);text-decoration:none}
+code{font-family:ui-monospace,Menlo,Consolas,'Liberation Mono',monospace;font-size:.86em;background:var(--code);border-radius:3px;padding:0 .2em}
+pre{background:var(--code);border:.5pt solid var(--line);border-radius:5px;padding:6px 7px;font-size:7.6pt;line-height:1.42;white-space:pre-wrap;word-break:break-word;break-inside:avoid;margin:0 0 .8em}
+pre code{background:none;padding:0;font-size:inherit}
+pre.output{background:#fff;border-style:dashed;color:var(--muted)}
+pre.output::before{content:"Output";display:block;font:600 7pt system-ui;color:var(--muted)}
+div.sourceCode{margin:0 0 .8em}
+div.sourceCode pre{margin:0}
+code span.kw,code span.cf,code span.im{color:#8a1f88;font-weight:600}
+code span.dt,code span.bu{color:#0b6178}
+code span.dv,code span.fl,code span.bn,code span.cn{color:#a14a00}
+code span.st,code span.ch,code span.vs,code span.ss,code span.sc{color:#176b32}
+code span.co,code span.do,code span.an,code span.cv,code span.in{color:#6d665e;font-style:italic}
+code span.fu{color:#1d5bbd}
+table{border-collapse:collapse;width:100%;font-size:8.4pt;margin:0 0 .9em;break-inside:avoid}
+th,td{border-bottom:.5pt solid var(--line);padding:3px 4px;text-align:left;vertical-align:top}
+math[display=block]{display:block;margin:.6em 0}
+.cover{height:170mm;display:flex;flex-direction:column;justify-content:space-between;background:var(--orange);margin:-9mm -7mm 0;padding:18mm 10mm 12mm;break-after:page}
+.cover h1{font-size:34pt;line-height:1;margin:0 0 6mm}
+.cover p{font-size:11pt;margin:0 0 3mm}
+.cover .small{font-size:8.5pt}
+.ptoc{list-style:none;padding-left:0;font-size:8.6pt}
+.ptoc ul{padding-left:1em;margin:.1em 0 .4em}
+.howto{break-after:page}
+.punit,.plesson,.pproj,.pgloss{break-before:page}
+.pkick{font-size:8pt;color:var(--muted);margin:0 0 2mm}
+.fig{margin:.8em 0;break-inside:avoid}
+.fig-art svg{width:100%;height:auto;max-height:80mm}
+figcaption{font-size:8pt;color:var(--muted);margin-top:2px}
+/* diagram classes (content/fig/*.svg) */
+.fig-art svg text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px}
+.fig-art svg .t{fill:#17140f}
+.fig-art svg .tm{fill:#5f5850;font-size:13.5px}
+.fig-art svg .tb{font-weight:700}
+.fig-art svg .ti{font-style:italic;font-family:Georgia,'Times New Roman',serif;font-size:17px}
+.fig-art svg .s,.fig-art svg .s2,.fig-art svg .sm,.fig-art svg .sl,.fig-art svg .so,.fig-art svg .sb,.fig-art svg .sg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig-art svg .s{stroke:#17140f;stroke-width:2.5}
+.fig-art svg .s2{stroke:#17140f;stroke-width:1.6}
+.fig-art svg .sm{stroke:#5f5850;stroke-width:1.4}
+.fig-art svg .sl{stroke:#ddd6cc;stroke-width:1}
+.fig-art svg .so{stroke:#ff5a1f;stroke-width:3}
+.fig-art svg .sb{stroke:#1d5bbd;stroke-width:3}
+.fig-art svg .sg{stroke:#12804a;stroke-width:3}
+.fig-art svg .dash{stroke-dasharray:6 6}
+.fig-art svg .fi{fill:#17140f}
+.fig-art svg .fo{fill:#ff5a1f}
+.fig-art svg .fb{fill:#1d5bbd}
+.fig-art svg .fg{fill:#12804a}
+.fig-art svg .fm{fill:#5f5850}
+.fig-art svg .fbg{fill:#ffffff}
+.fig-art svg .fbg2{fill:#f6f3ef}
+.fig-art svg .fot{fill:#ff5a1f;fill-opacity:.32}
+.fig-art svg .fot2{fill:#ff5a1f;fill-opacity:.14}
+.fig-art svg .fbt{fill:#1d5bbd;fill-opacity:.18}
+.fig-art svg .s.fo,.fig-art svg .s2.fo{fill:#ff5a1f}
+.fig-art svg .s2.fbg{fill:#ffffff}
+.fig-art svg .s2.fbg2{fill:#f6f3ef}
+.fig-art svg .s2.fot{fill:#ff5a1f;fill-opacity:.32}
+.plab{margin:.8em 0;break-inside:avoid;border:.8pt solid var(--ink);border-radius:6px;padding:5px}
+.plab img{width:100%;display:block;border-radius:4px;margin-bottom:4px}
+.tip,.warn,.career,.try,.deeper,.build,.key{border-radius:6px;padding:6px 8px 1px;margin:.8em 0;break-inside:avoid;border:.6pt solid var(--line)}
+.tip::before,.warn::before,.career::before,.try::before,.deeper::before,.build::before,.key::before{display:block;font:700 10.5pt 'Barlow Semi Condensed',sans-serif;margin-bottom:2px}
+.tip{background:#fff7d6}.tip::before{content:"Tip"}
+.warn{background:#fdecea}.warn::before{content:"Watch out"}
+.career{background:#fff0e7}.career::before{content:"Career link"}
+.try{background:#ebf2fd}.try::before{content:"Try it"}
+.deeper{background:#f6f3ef}.deeper::before{content:"Go deeper"}
+.key{background:#f6f3ef}.key::before{content:"Key takeaways"}
+.build{border:1.2pt solid var(--ink)}.build::before{content:"Build it"}
+.quiz{border-top:1.5pt solid var(--ink);margin-top:1.2em;padding-top:2px}
+.pq{padding-left:1.2em}
+.pq>li{margin-bottom:.6em;break-inside:avoid}
+.pq .q-text p{margin:0 0 .3em}
+.po{padding-left:1.4em;margin:.2em 0 0}
+.panswers{font-size:8.4pt;color:#3c3732;border-top:.5pt dashed var(--line);margin-top:.6em}
+.panswers ul{list-style:none;padding:0}
+.panswers p{display:inline}
+.pcards table td:first-child{width:45%;font-weight:600}
+.pcards p{margin:0}
+.pgloss dt{font-weight:700;margin-top:.5em}
+.pgloss dd{margin:0}
+.pgloss dd p{margin:0}
+</style>
+</head>
+<body>
+<section class="cover"><div><h1>{{TITLE}}</h1><p>{{SUBTITLE}}</p></div><div><p class="small">Pocket edition for phones and tablets · {{VERSION}} · built {{DATE}}</p><p class="small">The interactive version, with labs, progress tracking and flashcard review, is <strong>course.html</strong> in the same download. Projects are in the <strong>projects</strong> folder.</p></div></section>
+<section class="howto"><h2>How to use this edition</h2><p>Read a lesson, then answer its quiz before peeking at the answers at the end of the lesson: trying to recall is what makes learning stick. Flashcards close each lesson; cover the right-hand column and test yourself.</p><p>When you have a laptop, open <strong>course.html</strong> for the interactive labs and track your progress there, and do the projects: they are where the real learning happens.</p><h2>Contents</h2>{{TOC}}</section>
+{{BODY}}
+{{APPENDIX}}
+{{GLOSSARY}}
+</body>
+</html>

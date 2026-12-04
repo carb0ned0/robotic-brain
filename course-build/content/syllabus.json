@@ -1,0 +1,195 @@
+{
+  "course": {
+    "title": "Build a Robot Brain",
+    "subtitle": "AI and robotics from scratch. Offline, hands-on, deep.",
+    "version": "R2"
+  },
+  "parts": [
+    {"id": "p1", "num": 1, "title": "Toolkit", "weeks": "Weeks 1–3", "blurb": "Python and the maths every robot and AI system runs on."},
+    {"id": "p2", "num": 2, "title": "Robotics core", "weeks": "Weeks 4–9", "blurb": "Bodies, motion, control, uncertainty, maps and plans: classical autonomy."},
+    {"id": "p3", "num": 3, "title": "Machine learning from scratch", "weeks": "Weeks 10–12", "blurb": "Learning from data, neural networks and robot vision, built by hand."},
+    {"id": "p4", "num": 4, "title": "Building with AI", "weeks": "Weeks 13–15", "blurb": "Language models, retrieval, agents and tools: how modern AI products work."},
+    {"id": "p5", "num": 5, "title": "Embodied AI", "weeks": "Weeks 16–18", "blurb": "Robots that learn, robot foundation models, and a capstone that ties it all together."},
+    {"id": "p6", "num": 6, "title": "Career", "weeks": "Any time", "blurb": "Turn what you build into a job: roles, portfolio, interviews."}
+  ],
+  "units": [
+    {"id": "m01", "num": 1, "part": "p1", "title": "Python from zero", "robot": "Main computer", "week": "Weeks 1–2",
+     "blurb": "Write, run, debug and test real Python programs.",
+     "lessons": [
+       {"id": "m01-l1", "title": "Setup and your first programs", "min": 60},
+       {"id": "m01-l2", "title": "Decisions and loops", "min": 60},
+       {"id": "m01-l3", "title": "Functions and collections", "min": 70},
+       {"id": "m01-l4", "title": "Classes, objects and modules", "min": 70},
+       {"id": "m01-l5", "title": "Errors, files and tests", "min": 70}
+     ], "labs": [], "project": "p01"},
+    {"id": "m02", "num": 2, "part": "p1", "title": "Math for robots and AI", "robot": "Coordinate frames", "week": "Week 3",
+     "blurb": "Vectors, rotations, frames, gradients and probability, with code.",
+     "lessons": [
+       {"id": "m02-l1", "title": "Vectors: arrows with meaning", "min": 60},
+       {"id": "m02-l2", "title": "Angles, trigonometry and rotation", "min": 60},
+       {"id": "m02-l3", "title": "Matrices and coordinate frames", "min": 70},
+       {"id": "m02-l4", "title": "Change: derivatives and gradients", "min": 70},
+       {"id": "m02-l5", "title": "Probability and noise", "min": 70}
+     ], "labs": ["frames", "descent"], "project": "p02"},
+    {"id": "m03", "num": 3, "part": "p2", "title": "How robots work", "robot": "Drive base", "week": "Week 4",
+     "blurb": "Sensors, actuators, the control loop, and how wheels become motion.",
+     "lessons": [
+       {"id": "m03-l1", "title": "Sensors and actuators", "min": 55},
+       {"id": "m03-l2", "title": "The control loop and time", "min": 55},
+       {"id": "m03-l3", "title": "Differential drive and odometry", "min": 70}
+     ], "labs": ["diffdrive"], "project": "p03"},
+    {"id": "m04", "num": 4, "part": "p2", "title": "Robot arms", "robot": "Robot arm", "week": "Week 5",
+     "blurb": "Joints, links and the geometry of reaching: forward and inverse kinematics.",
+     "lessons": [
+       {"id": "m04-l1", "title": "Links, joints and workspace", "min": 50},
+       {"id": "m04-l2", "title": "Forward kinematics", "min": 60},
+       {"id": "m04-l3", "title": "Inverse kinematics", "min": 70}
+     ], "labs": ["arm"], "project": "p04"},
+    {"id": "m05", "num": 5, "part": "p2", "title": "Control", "robot": "Motor controllers", "week": "Week 6",
+     "blurb": "Feedback, PID and path following: making motion accurate.",
+     "lessons": [
+       {"id": "m05-l1", "title": "Feedback and proportional control", "min": 55},
+       {"id": "m05-l2", "title": "PID control", "min": 60},
+       {"id": "m05-l3", "title": "Tuning and real-world problems", "min": 60},
+       {"id": "m05-l4", "title": "Following a path", "min": 65}
+     ], "labs": ["pid"], "project": "p05"},
+    {"id": "m06", "num": 6, "part": "p2", "title": "Uncertainty and estimation", "robot": "IMU and GPS", "week": "Week 7",
+     "blurb": "Bayes filters and Kalman filters: knowing what you know, and how well.",
+     "lessons": [
+       {"id": "m06-l1", "title": "Noise, belief and sensor models", "min": 55},
+       {"id": "m06-l2", "title": "The Bayes filter", "min": 65},
+       {"id": "m06-l3", "title": "The Kalman filter in one dimension", "min": 70},
+       {"id": "m06-l4", "title": "Kalman filters in many dimensions and sensor fusion", "min": 75}
+     ], "labs": ["bayes", "kalman"], "project": "p06"},
+    {"id": "m07", "num": 7, "part": "p2", "title": "Localization and mapping", "robot": "Lidar", "week": "Week 8",
+     "blurb": "Particle filters, occupancy grids and the idea behind SLAM.",
+     "lessons": [
+       {"id": "m07-l1", "title": "Particle filters", "min": 70},
+       {"id": "m07-l2", "title": "Occupancy grid mapping", "min": 60},
+       {"id": "m07-l3", "title": "SLAM explained", "min": 55}
+     ], "labs": ["particles", "mapping"], "project": "p07"},
+    {"id": "m08", "num": 8, "part": "p2", "title": "Planning", "robot": "Path planner", "week": "Week 9",
+     "blurb": "Graph search, A*, RRT and smooth trajectories.",
+     "lessons": [
+       {"id": "m08-l1", "title": "Graphs and search", "min": 60},
+       {"id": "m08-l2", "title": "A* and heuristics", "min": 60},
+       {"id": "m08-l3", "title": "Sampling-based planning and trajectories", "min": 65}
+     ], "labs": ["planner"], "project": "p08"},
+    {"id": "m09", "num": 9, "part": "p3", "title": "Learning from data", "robot": "Learning chip", "week": "Week 10",
+     "blurb": "Regression, classification, gradient descent and honest evaluation.",
+     "lessons": [
+       {"id": "m09-l1", "title": "What it means to learn", "min": 50},
+       {"id": "m09-l2", "title": "Linear regression and gradient descent", "min": 70},
+       {"id": "m09-l3", "title": "Classification and metrics", "min": 65},
+       {"id": "m09-l4", "title": "Generalization: train, validate, test", "min": 60}
+     ], "labs": ["fit"], "project": "p09"},
+    {"id": "m10", "num": 10, "part": "p3", "title": "Neural networks", "robot": "Neural network", "week": "Week 11",
+     "blurb": "Neurons, backpropagation and your own autograd engine.",
+     "lessons": [
+       {"id": "m10-l1", "title": "Neurons and layers", "min": 60},
+       {"id": "m10-l2", "title": "Backpropagation", "min": 70},
+       {"id": "m10-l3", "title": "Build an autograd engine", "min": 75},
+       {"id": "m10-l4", "title": "Training well", "min": 65}
+     ], "labs": ["nn"], "project": "p10"},
+    {"id": "m11", "num": 11, "part": "p3", "title": "Robot vision", "robot": "Camera", "week": "Week 12",
+     "blurb": "Pixels, colour, convolutions and CNNs, then modern perception.",
+     "lessons": [
+       {"id": "m11-l1", "title": "Images as data", "min": 60},
+       {"id": "m11-l2", "title": "Convolutions and CNNs", "min": 70},
+       {"id": "m11-l3", "title": "Modern perception", "min": 55}
+     ], "labs": ["conv"], "project": "p11"},
+    {"id": "m12", "num": 12, "part": "p4", "title": "Language models from scratch", "robot": "Language unit", "week": "Week 13",
+     "blurb": "Tokens, embeddings, attention and a tiny GPT you train yourself.",
+     "lessons": [
+       {"id": "m12-l1", "title": "Text as numbers: tokens and embeddings", "min": 65},
+       {"id": "m12-l2", "title": "Predicting the next token", "min": 65},
+       {"id": "m12-l3", "title": "Attention and the transformer", "min": 80},
+       {"id": "m12-l4", "title": "How large language models are made", "min": 60}
+     ], "labs": ["tokens", "attention"], "project": "p12"},
+    {"id": "m13", "num": 13, "part": "p4", "title": "Using LLMs well", "robot": "Knowledge base", "week": "Week 14",
+     "blurb": "Prompting, retrieval, RAG and evaluation.",
+     "lessons": [
+       {"id": "m13-l1", "title": "Prompting that works", "min": 60},
+       {"id": "m13-l2", "title": "Retrieval: finding the right text", "min": 65},
+       {"id": "m13-l3", "title": "Retrieval-augmented generation", "min": 60},
+       {"id": "m13-l4", "title": "Evaluating LLM systems", "min": 60}
+     ], "labs": ["search"], "project": "p13"},
+    {"id": "m14", "num": 14, "part": "p4", "title": "Agents and tool use", "robot": "Task brain", "week": "Week 15",
+     "blurb": "The agent loop, tools, planning, memory and safety.",
+     "lessons": [
+       {"id": "m14-l1", "title": "What an agent is", "min": 55},
+       {"id": "m14-l2", "title": "Tools and schemas", "min": 60},
+       {"id": "m14-l3", "title": "Planning, memory and multi-step tasks", "min": 65},
+       {"id": "m14-l4", "title": "Reliable and safe agents", "min": 65}
+     ], "labs": ["agent"], "project": "p14"},
+    {"id": "m15", "num": 15, "part": "p5", "title": "Reinforcement learning", "robot": "Reward system", "week": "Week 16",
+     "blurb": "MDPs, value iteration, Q-learning and policy gradients.",
+     "lessons": [
+       {"id": "m15-l1", "title": "Rewards, states and policies", "min": 55},
+       {"id": "m15-l2", "title": "Planning with a model: value iteration", "min": 65},
+       {"id": "m15-l3", "title": "Learning by trial: Q-learning", "min": 70},
+       {"id": "m15-l4", "title": "Policy gradients and sim-to-real", "min": 70}
+     ], "labs": ["qlearn"], "project": "p15"},
+    {"id": "m16", "num": 16, "part": "p5", "title": "Robot foundation models and the real-world stack", "robot": "Foundation model core", "week": "Week 17",
+     "blurb": "Imitation learning, VLAs, LLM robot brains, ROS 2 and hardware.",
+     "lessons": [
+       {"id": "m16-l1", "title": "Learning from demonstrations", "min": 65},
+       {"id": "m16-l2", "title": "Vision-language-action models and world models", "min": 60},
+       {"id": "m16-l3", "title": "LLMs as robot brains", "min": 60},
+       {"id": "m16-l4", "title": "ROS 2, simulation and hardware", "min": 65}
+     ], "labs": [], "project": "p16"},
+    {"id": "cap", "num": 17, "part": "p5", "title": "Capstone: Warehouse Rover", "robot": "Payload", "week": "Week 18",
+     "blurb": "Design, build and evaluate a complete AI-driven robot.",
+     "lessons": [
+       {"id": "cap-l1", "title": "System design for a complete robot", "min": 60},
+       {"id": "cap-l2", "title": "Build, evaluate and present", "min": 90}
+     ], "labs": ["rover"], "project": "p17"},
+    {"id": "car", "num": 18, "part": "p6", "title": "Your AI-robotics career", "robot": "Nameplate", "week": "Alongside",
+     "blurb": "Roles, portfolio, résumé, interviews and your next 90 days.",
+     "lessons": [
+       {"id": "car-l1", "title": "The AI-robotics job map", "min": 45},
+       {"id": "car-l2", "title": "Portfolio, résumé and GitHub", "min": 50},
+       {"id": "car-l3", "title": "Interviews and your next 90 days", "min": 60}
+     ], "labs": [], "project": null}
+  ],
+  "labs": [
+    {"id": "frames", "unit": "m02", "lesson": "m02-l3", "title": "Frames and rotation", "desc": "Rotate and move a robot frame and watch points change coordinates."},
+    {"id": "descent", "unit": "m02", "lesson": "m02-l4", "title": "Gradient descent", "desc": "Roll a ball downhill on a loss surface and tune the learning rate."},
+    {"id": "diffdrive", "unit": "m03", "lesson": "m03-l3", "title": "Differential drive", "desc": "Set wheel speeds, drive a robot and watch odometry drift."},
+    {"id": "arm", "unit": "m04", "lesson": "m04-l3", "title": "Two-link arm", "desc": "Drag joint angles, or click a target and solve inverse kinematics."},
+    {"id": "pid", "unit": "m05", "lesson": "m05-l2", "title": "PID tuner", "desc": "Tune P, I and D and watch overshoot, settling and steady-state error."},
+    {"id": "bayes", "unit": "m06", "lesson": "m06-l2", "title": "Corridor localization", "desc": "A Bayes filter finds a robot in a corridor of doors."},
+    {"id": "kalman", "unit": "m06", "lesson": "m06-l3", "title": "Kalman filter", "desc": "Noisy measurements in, smooth estimates out. Tune the noise."},
+    {"id": "particles", "unit": "m07", "lesson": "m07-l1", "title": "Particle filter", "desc": "Hundreds of guesses converge on where the robot really is."},
+    {"id": "mapping", "unit": "m07", "lesson": "m07-l2", "title": "Occupancy mapping", "desc": "Lidar rays carve free space and mark walls as the robot explores."},
+    {"id": "planner", "unit": "m08", "lesson": "m08-l2", "title": "Path planner", "desc": "Paint obstacles and race BFS, Dijkstra, A* and RRT."},
+    {"id": "fit", "unit": "m09", "lesson": "m09-l2", "title": "Model fitting", "desc": "Click to add data and watch a model learn by gradient descent."},
+    {"id": "nn", "unit": "m10", "lesson": "m10-l4", "title": "Neural network playground", "desc": "Train a small network in the page and watch its decision boundary."},
+    {"id": "conv", "unit": "m11", "lesson": "m11-l2", "title": "Convolution explorer", "desc": "Draw an image and see how filters find edges and corners."},
+    {"id": "tokens", "unit": "m12", "lesson": "m12-l1", "title": "Tokenizer and sampling", "desc": "Watch byte-pair merges build a vocabulary; play with temperature."},
+    {"id": "attention", "unit": "m12", "lesson": "m12-l3", "title": "Attention viewer", "desc": "See which words each word attends to, head by head."},
+    {"id": "search", "unit": "m13", "lesson": "m13-l2", "title": "Search engine", "desc": "Rank robot-manual passages with keyword and vector search."},
+    {"id": "agent", "unit": "m14", "lesson": "m14-l1", "title": "Agent trace", "desc": "Step through an agent thinking, calling tools and recovering."},
+    {"id": "qlearn", "unit": "m15", "lesson": "m15-l3", "title": "Q-learning gridworld", "desc": "Watch values and a policy emerge from trial and error."},
+    {"id": "rover", "unit": "cap", "lesson": "cap-l2", "title": "Warehouse Rover", "desc": "Type a command and watch the full robot brain plan and drive."}
+  ],
+  "projects": [
+    {"id": "p01", "dir": "p01_python_toolkit", "unit": "m01", "title": "Robot toolkit warm-up", "hours": 5, "desc": "Small functions, a Robot class and a sensor-log parser, all test-driven."},
+    {"id": "p02", "dir": "p02_robomath", "unit": "m02", "title": "robomath: your maths library", "hours": 5, "desc": "Vectors, rotations, transforms, gradients and Gaussian statistics from scratch."},
+    {"id": "p03", "dir": "p03_diffdrive", "unit": "m03", "title": "Diff-drive simulator and odometry", "hours": 5, "desc": "Simulate a two-wheeled robot and measure how odometry drifts."},
+    {"id": "p04", "dir": "p04_arm", "unit": "m04", "title": "An arm that draws", "hours": 5, "desc": "Forward and inverse kinematics for a two-link arm that traces shapes."},
+    {"id": "p05", "dir": "p05_control", "unit": "m05", "title": "PID and pure pursuit", "hours": 6, "desc": "A PID controller with anti-windup, then a robot that follows a path."},
+    {"id": "p06", "dir": "p06_kalman", "unit": "m06", "title": "Kalman sensor fusion", "hours": 6, "desc": "Fuse wheel odometry and GPS with a Kalman filter and measure the gain."},
+    {"id": "p07", "dir": "p07_localization", "unit": "m07", "title": "Localization and mapping", "hours": 7, "desc": "Monte Carlo localization with a lidar, plus an occupancy grid mapper."},
+    {"id": "p08", "dir": "p08_navigation", "unit": "m08", "title": "Navigation stack", "hours": 6, "desc": "A*, path smoothing and pure pursuit: from map to motion."},
+    {"id": "p09", "dir": "p09_ml", "unit": "m09", "title": "Machine learning on robot data", "hours": 6, "desc": "Regression and classification from scratch on sensor data."},
+    {"id": "p10", "dir": "p10_autograd", "unit": "m10", "title": "Autograd and MLP", "hours": 7, "desc": "Your own automatic differentiation engine and a lidar obstacle classifier."},
+    {"id": "p11", "dir": "p11_vision", "unit": "m11", "title": "Robot vision", "hours": 6, "desc": "Find the red box by colour, then train a tiny CNN to recognise shapes."},
+    {"id": "p12", "dir": "p12_tiny_gpt", "unit": "m12", "title": "Tiny GPT", "hours": 8, "desc": "A BPE tokenizer and a small transformer trained on robot commands."},
+    {"id": "p13", "dir": "p13_rag", "unit": "m13", "title": "RAG engine", "hours": 6, "desc": "Search and answer questions over a robot manual, with an evaluation harness."},
+    {"id": "p14", "dir": "p14_agent", "unit": "m14", "title": "Robot agent", "hours": 7, "desc": "An agent loop with tools, guardrails and evals that drives a simulated robot."},
+    {"id": "p15", "dir": "p15_rl", "unit": "m15", "title": "Learning to balance", "hours": 6, "desc": "Q-learning in a gridworld and policy gradients on a cart-pole."},
+    {"id": "p16", "dir": "p16_imitation", "unit": "m16", "title": "Behaviour cloning on a mini-ROS", "hours": 7, "desc": "Learn to drive from demonstrations, fix it with DAgger, wire it as nodes."},
+    {"id": "p17", "dir": "p17_capstone", "unit": "cap", "title": "Warehouse Rover", "hours": 15, "desc": "Commands in, deliveries out: the whole robot brain, evaluated."}
+  ]
+}

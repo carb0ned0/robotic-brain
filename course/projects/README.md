@@ -38,7 +38,7 @@ Run a demo from this folder with `python3 p01_python_toolkit/demo.py`. Add `--so
 1. **Robot toolkit warm-up** (Module 1, about 5 h). Small functions, a Robot class and a sensor-log parser, all test-driven. Folder: `p01_python_toolkit/`
 2. **robomath: your maths library** (Module 2, about 5 h). Vectors, rotations, transforms, gradients and Gaussian statistics from scratch. Folder: `p02_robomath/`
 3. **Diff-drive simulator and odometry** (Module 3, about 5 h). Simulate a two-wheeled robot and measure how odometry drifts. Folder: `p03_diffdrive/`
-4. **An arm that draws** (Module 4, about 5 h). Forward and inverse kinematics for a two-link arm that traces shapes. *Arrives in a later update.*
+4. **An arm that draws** (Module 4, about 5 h). Forward and inverse kinematics for a two-link arm that traces shapes. Folder: `p04_arm/`
 5. **PID and pure pursuit** (Module 5, about 6 h). A PID controller with anti-windup, then a robot that follows a path. *Arrives in a later update.*
 6. **Kalman sensor fusion** (Module 6, about 6 h). Fuse wheel odometry and GPS with a Kalman filter and measure the gain. *Arrives in a later update.*
 7. **Localization and mapping** (Module 7, about 7 h). Monte Carlo localization with a lidar, plus an occupancy grid mapper. *Arrives in a later update.*

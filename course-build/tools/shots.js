@@ -36,6 +36,7 @@ const SETUP = {
     await setSelect(p, 'Speed', 30);
     await click(p, 'Reset'); await click(p, 'Run'); await p.waitForTimeout(2500);
   },
+  arm: async (p) => { await click(p, 'Trace a circle'); await p.waitForTimeout(6500); },
   diffdrive: async (p) => {
     await setSlider(p, 'Right wheel really bigger by', 0.01);
     await setSelect(p, 'Simulation speed', 10);
@@ -46,7 +47,8 @@ const SETUP = {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const html = fs.readFileSync(IN, 'utf8');
-  const ready = JSON.parse(html.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/)[1]).labsReady;
+  const only = process.env.ONLY ? process.env.ONLY.split(',') : null;   // ONLY=arm,pid for a quick look
+  const ready = JSON.parse(html.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/)[1]).labsReady.filter(id => !only || only.includes(id));
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 760, height: 1000 }, deviceScaleFactor: 1.5, colorScheme: 'light' });
   await ctx.route(/^https?:/, r => r.abort());

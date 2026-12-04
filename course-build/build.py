@@ -5,6 +5,7 @@ Usage:
   python3 build.py              # build out/course.html and out/print.html
   python3 build.py --check      # also run every lesson Python snippet and compare outputs
   python3 build.py --fill m02   # fill empty ```output blocks in content/m02.md from real runs
+  python3 build.py --refill m02 # regenerate every ```output block in content/m02.md
 
 Content format (content/<unit>.md):
   ## Lesson title {#m01-l1}        starts a lesson (ids must match syllabus.json)
@@ -449,6 +450,9 @@ def check_snippets(units):
     return problems
 
 
+REFILL = "--refill" in sys.argv
+
+
 def fill_outputs(unit_ids):
     """Fill every empty, plain ```output block with the real output of the python block before it."""
     for path in [f for uid in unit_ids for f in unit_files(uid)]:
@@ -470,7 +474,7 @@ def fill_outputs(unit_ids):
                         last = {"code": "\n".join(lines[i + 1:j]), "raises": "raises" in classes, "blk": None}
                         snippets.append(last)
                     elif lang == "output" and last is not None:
-                        if not classes and not any(x.strip() for x in lines[i + 1:j]):
+                        if not classes and (REFILL or not any(x.strip() for x in lines[i + 1:j])):
                             last["blk"] = (i, j)
                         last = None
                     else:
@@ -518,7 +522,7 @@ def font_css():
 
 
 def main():
-    if "--fill" in sys.argv:
+    if "--fill" in sys.argv or "--refill" in sys.argv:
         fill_outputs([a for a in sys.argv[1:] if not a.startswith("--")])
         return
     check = "--check" in sys.argv

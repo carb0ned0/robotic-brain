@@ -1,0 +1,64 @@
+BUILD A ROBOT BRAIN
+AI and robotics from scratch. Offline, hands-on, deep.
+Version R2, built 04 December 2026
+======================================================
+
+WHAT IS IN THIS FOLDER
+
+  course.html      The interactive course: lessons, labs, quizzes, flashcards,
+                   notes, search and progress tracking. Works with no internet.
+  course.pdf       The same lessons on phone-sized pages, with quiz answers
+                   and flashcards. Best for phones and tablets.
+  projects/        Hands-on Python projects with tests and reference solutions.
+  START-HERE.txt   This file.
+
+Everything works offline. Nothing needs installing except Python itself.
+
+
+ON A LAPTOP (WINDOWS, MAC OR LINUX)
+
+  1. Unzip the download somewhere easy to find, such as your Documents folder.
+     (On Windows, right-click the zip and choose "Extract All" first. Files
+     opened from inside a zip can lose your progress.)
+  2. Double-click course.html. It opens in your browser: Chrome, Edge, Firefox
+     and Safari all work.
+  3. Start with Module 1, Lesson 1. It shows you how to install Python and run
+     your first program.
+  4. For the projects, open a terminal in the projects folder and run:
+         python3 check.py p01          (macOS and Linux)
+         py check.py p01               (Windows)
+     See projects/README.md for more.
+
+
+ON A PHONE OR TABLET
+
+  Open course.pdf. It has every lesson, quiz (answers at the end of each
+  lesson) and flashcard, sized for small screens.
+
+  On Android you can often open course.html too: open it from your file
+  manager in Chrome or Firefox. On iPhone and iPad, the Files app preview
+  cannot run the interactive parts, so use the PDF.
+
+
+YOUR PROGRESS
+
+  Progress, quiz answers, notes and the flashcard schedule are saved in the
+  browser you use. They stay as long as you keep opening the same file in the
+  same browser.
+
+  When you get a newer version of the course:
+    - save the new course.html over the old one (same folder, same name), or
+    - in the old file, open "Progress and backup", copy the code, then paste
+      it into the new file's "Progress and backup" page.
+
+  The backup code also moves your progress to another computer.
+
+
+A STUDY RHYTHM THAT WORKS
+
+  About 6 to 7 hours a week for 18 weeks: three or four lessons, the module's
+  project, and ten minutes of flashcards most days. The Study plan page in
+  course.html has the week-by-week schedule.
+
+  Type the code yourself, do each quiz before re-reading, and finish every
+  project. The projects become your portfolio.

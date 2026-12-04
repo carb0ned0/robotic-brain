@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+course-build/out/
+course-build/review/
+course/projects/**/out/
+site/
+node_modules/

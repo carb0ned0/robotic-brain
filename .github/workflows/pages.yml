@@ -1,0 +1,73 @@
+name: Build and deploy the course
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pandoc
+        run: sudo apt-get update && sudo apt-get install -y pandoc
+
+      - name: Test every project against its reference solution
+        run: python course/projects/check.py --all --solution
+
+      - name: Check that every project file works on Python 3.9
+        run: |
+          python - <<'PY'
+          import ast, pathlib, sys
+          bad = [str(f) for f in pathlib.Path("course/projects").rglob("*.py")
+                 if not (lambda t: (ast.parse(t, feature_version=(3, 9)), True))(f.read_text())]
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Build the course and run every code example in the lessons
+        run: python course-build/build.py --check
+
+      - name: Assemble the site
+        run: |
+          mkdir -p site dl/build-a-robot-brain
+          cp course-build/out/course.html site/index.html
+          cp course-build/out/course.html site/course.html
+          cp course/course.pdf site/course.pdf
+          cp course/START-HERE.txt site/START-HERE.txt
+          cp -r course/. dl/build-a-robot-brain/
+          cp course-build/out/course.html dl/build-a-robot-brain/course.html
+          find dl -name __pycache__ -prune -exec rm -rf {} +
+          (cd dl && zip -qr -X ../site/build-a-robot-brain.zip build-a-robot-brain)
+          touch site/.nojekyll
+          ls -la site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

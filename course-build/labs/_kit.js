@@ -227,4 +227,43 @@ K.onTheme = function (fn) {
     if (mo) mo.disconnect();
   };
 };
+/* A small grid world shared by the localization, mapping and planning labs.
+   rows: strings, first string = top row, '#' = wall. Cell size 1 world unit; row 0 at the bottom. */
+K.GridWorld = function (rows) {
+  var H = rows.length, W = rows[0].length, cells = [];
+  for (var r = 0; r < H; r++) { cells.push([]); for (var c = 0; c < W; c++) cells[r].push(rows[H - 1 - r][c] === '#' ? 1 : 0); }
+  var g = {W: W, H: H, cells: cells};
+  g.occ = function (c, r) { return c < 0 || r < 0 || c >= W || r >= H || cells[r][c] === 1; };
+  g.occAt = function (x, y) { return g.occ(Math.floor(x), Math.floor(y)); };
+  /* exact grid traversal: distance from (x, y) along angle a to the first wall, or maxR */
+  g.ray = function (x, y, a, maxR) {
+    var c = Math.floor(x), r = Math.floor(y);
+    if (g.occ(c, r)) return 0;
+    var dx = Math.cos(a), dy = Math.sin(a), sc = dx > 0 ? 1 : -1, sr = dy > 0 ? 1 : -1;
+    var tc = dx !== 0 ? ((c + (sc > 0 ? 1 : 0)) - x) / dx : Infinity, tr = dy !== 0 ? ((r + (sr > 0 ? 1 : 0)) - y) / dy : Infinity;
+    var dc = dx !== 0 ? Math.abs(1 / dx) : Infinity, dr = dy !== 0 ? Math.abs(1 / dy) : Infinity, t = 0;
+    for (var i = 0; i < 500; i++) {
+      if (tc < tr) { t = tc; tc += dc; c += sc; } else { t = tr; tr += dr; r += sr; }
+      if (t >= maxR) return maxR;
+      if (g.occ(c, r)) return t;
+    }
+    return maxR;
+  };
+  return g;
+};
+K.FLOOR = [
+  '########################',
+  '#......#...............#',
+  '#......#.......####....#',
+  '#..............#..#....#',
+  '#......#.......####....#',
+  '####.###...............#',
+  '#..........#####..######',
+  '#..........#...........#',
+  '#..##......#...........#',
+  '#..##..........##......#',
+  '#..........#...##......#',
+  '#..........#...........#',
+  '########################'];
+K.FLOOR_ROUTE = [[2.5, 1.5], [9.5, 1.5], [9.5, 3.5], [13.5, 3.5], [13.5, 5.5], [17.5, 5.5], [17.5, 7.5], [21.5, 7.5], [21.5, 11.5], [9.5, 11.5], [9.5, 9.5], [4.5, 9.5], [4.5, 5.5], [2.5, 5.5], [2.5, 1.5]];
 })();

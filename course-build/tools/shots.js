@@ -40,6 +40,8 @@ const SETUP = {
   pid: async (p) => { await click(p, 'Classic PID (30, 40, 6)'); await setSelect(p, 'Load step', 'on'); await p.waitForTimeout(300); },
   bayes: async (p) => { for (let i = 0; i < 7; i++) await click(p, 'Step'); await p.waitForTimeout(200); },
   kalman: async (p) => { await p.waitForTimeout(5000); await click(p, 'Pause'); },
+  particles: async (p) => { await click(p, 'Start'); await p.waitForTimeout(2500); await click(p, 'Pause'); },
+  mapping: async (p) => { await click(p, 'Start'); await p.waitForTimeout(9000); await click(p, 'Pause'); },
   diffdrive: async (p) => {
     await setSlider(p, 'Right wheel really bigger by', 0.01);
     await setSelect(p, 'Simulation speed', 10);

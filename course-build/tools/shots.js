@@ -43,6 +43,7 @@ const SETUP = {
   particles: async (p) => { await click(p, 'Start'); await p.waitForTimeout(2500); await click(p, 'Pause'); },
   mapping: async (p) => { await click(p, 'Start'); await p.waitForTimeout(9000); await click(p, 'Pause'); },
   planner: async (p) => { await click(p, 'Race all'); await p.waitForTimeout(2800); },
+  fit: async (p) => { await setSelect(p, 'Hold out every third point', 'yes'); await setSlider(p, 'Polynomial degree', 6); await click(p, 'Train'); await p.waitForTimeout(3000); await click(p, 'Pause'); },
   diffdrive: async (p) => {
     await setSlider(p, 'Right wheel really bigger by', 0.01);
     await setSelect(p, 'Simulation speed', 10);

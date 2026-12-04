@@ -38,6 +38,8 @@ const SETUP = {
   },
   arm: async (p) => { await click(p, 'Trace a circle'); await p.waitForTimeout(6500); },
   pid: async (p) => { await click(p, 'Classic PID (30, 40, 6)'); await setSelect(p, 'Load step', 'on'); await p.waitForTimeout(300); },
+  bayes: async (p) => { for (let i = 0; i < 7; i++) await click(p, 'Step'); await p.waitForTimeout(200); },
+  kalman: async (p) => { await p.waitForTimeout(5000); await click(p, 'Pause'); },
   diffdrive: async (p) => {
     await setSlider(p, 'Right wheel really bigger by', 0.01);
     await setSelect(p, 'Simulation speed', 10);

@@ -42,7 +42,7 @@ Run a demo from this folder with `python3 p01_python_toolkit/demo.py`. Add `--so
 5. **PID and pure pursuit** (Module 5, about 6 h). A PID controller with anti-windup, then a robot that follows a path. Folder: `p05_control/`
 6. **Kalman sensor fusion** (Module 6, about 6 h). Fuse wheel odometry and GPS with a Kalman filter and measure the gain. Folder: `p06_kalman/`
 7. **Localization and mapping** (Module 7, about 7 h). Monte Carlo localization with a lidar, plus an occupancy grid mapper. Folder: `p07_localization/`
-8. **Navigation stack** (Module 8, about 6 h). A*, path smoothing and pure pursuit: from map to motion. *Arrives in a later update.*
+8. **Navigation stack** (Module 8, about 6 h). A*, path smoothing and pure pursuit: from map to motion. Folder: `p08_navigation/`
 9. **Machine learning on robot data** (Module 9, about 6 h). Regression and classification from scratch on sensor data. *Arrives in a later update.*
 10. **Autograd and MLP** (Module 10, about 7 h). Your own automatic differentiation engine and a lidar obstacle classifier. *Arrives in a later update.*
 11. **Robot vision** (Module 11, about 6 h). Find the red box by colour, then train a tiny CNN to recognise shapes. *Arrives in a later update.*

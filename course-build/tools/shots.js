@@ -42,6 +42,7 @@ const SETUP = {
   kalman: async (p) => { await p.waitForTimeout(5000); await click(p, 'Pause'); },
   particles: async (p) => { await click(p, 'Start'); await p.waitForTimeout(2500); await click(p, 'Pause'); },
   mapping: async (p) => { await click(p, 'Start'); await p.waitForTimeout(9000); await click(p, 'Pause'); },
+  planner: async (p) => { await click(p, 'Race all'); await p.waitForTimeout(2800); },
   diffdrive: async (p) => {
     await setSlider(p, 'Right wheel really bigger by', 0.01);
     await setSelect(p, 'Simulation speed', 10);

@@ -510,6 +510,10 @@ def font_css():
             b64 = base64.b64encode(f.read_bytes()).decode()
             css.append("@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:%d;"
                        "font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (w, b64))
+    m = VENDOR / "stix-two-math-sub.woff2"
+    if m.exists():
+        css.append("@font-face{font-family:'STIX Two Math';font-style:normal;font-weight:400;"
+                   "src:url(data:font/woff2;base64,%s) format('woff2')}" % base64.b64encode(m.read_bytes()).decode())
     return "\n".join(css)
 
 

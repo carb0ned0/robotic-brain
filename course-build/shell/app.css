@@ -253,7 +253,7 @@ code span.at,code span.va{color:#8a4b08}
 :root[data-theme=dark] code span.at,:root[data-theme=dark] code span.va{color:#e8b77a}
 
 /* math */
-math{font-size:1.06em}
+math{font-size:1.08em;font-family:'STIX Two Math',math}
 math[display=block]{display:block;margin:1em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
 
 /* figures */

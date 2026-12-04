@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+{{HEAD}}
 <title>{{TITLE}}</title>
 <style>
 {{FONT_CSS}}
@@ -19,7 +20,7 @@
 <noscript><div class="noscript"><h1>Build a Robot Brain</h1><p>This interactive course needs JavaScript, which this viewer does not run. Open <strong>course.pdf</strong> from the same download instead: it has every lesson, quiz and flashcard. On a laptop, open this file in Chrome, Edge, Firefox or Safari.</p></div></noscript>
 <header class="top">
   <button class="iconbtn menu" id="menuBtn" type="button" aria-label="Open course menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="brand" href="#home" aria-label="Build a Robot Brain, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="9" width="18" height="14" rx="4"/><circle cx="13" cy="16" r="2.2"/><circle cx="19" cy="16" r="2.2"/><path d="M16 9V5M12 27h8"/></svg><span>Build a Robot Brain</span></a>
+  <a class="brand" href="#home" aria-label="Build a Robot Brain, home"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#ff5a1f"/><g fill="#17140f"><circle cx="256" cy="116" r="24"/><rect x="245" y="120" width="22" height="70" rx="11"/><path fill-rule="evenodd" d="M188 182h136a60 60 0 0 1 60 60v84a60 60 0 0 1-60 60H188a60 60 0 0 1-60-60v-84a60 60 0 0 1 60-60Zm23 75a28 28 0 1 0 0 56a28 28 0 1 0 0-56Zm90 0a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z"/></g></svg><span>Build a Robot Brain</span></a>
   <a class="topmeter" id="topMeter" href="#backup" aria-label="Your progress"><span class="bar"><i></i></span><span class="txt"></span></a>
   <button class="iconbtn" id="searchBtn" type="button" aria-label="Search the course"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <a class="iconbtn" id="prefsBtn" href="#settings" aria-label="Settings: theme, text size and layout" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a>
@@ -40,6 +41,9 @@
 <script type="application/json" id="data">{{DATA}}</script>
 <script>
 {{LABS_JS}}
+</script>
+<script>
+{{EDITOR_JS}}
 </script>
 <script>
 {{APP_JS}}

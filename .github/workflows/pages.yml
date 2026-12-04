@@ -44,8 +44,8 @@ jobs:
 
       - name: Assemble the site
         run: |
-          mkdir -p site dl/build-a-robot-brain
-          cp course-build/out/course.html site/index.html
+          mkdir -p dl/build-a-robot-brain
+          cp -r course-build/out/site site
           cp course-build/out/course.html site/course.html
           cp course/course.pdf site/course.pdf
           cp course/START-HERE.txt site/START-HERE.txt
@@ -53,7 +53,6 @@ jobs:
           cp course-build/out/course.html dl/build-a-robot-brain/course.html
           find dl -name __pycache__ -prune -exec rm -rf {} +
           (cd dl && zip -qr -X ../site/build-a-robot-brain.zip build-a-robot-brain)
-          touch site/.nojekyll
           ls -la site
 
       - uses: actions/configure-pages@v5

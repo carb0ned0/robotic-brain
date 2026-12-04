@@ -227,7 +227,11 @@ def render_lesson(lesson: Lesson):
             customs.append((ph, "fig", (name, add_batch(cap) if cap else None)))
             md_parts.append("\n" + ph + "\n")
         else:
-            md_parts.append(f"{fence}{info}\n{body}\n{fence}")
+            if lang == "python" and "norun" not in classes:
+                # Runnable snippet: tag it so the app can add Run / Edit buttons (same list --check runs).
+                md_parts.append(f"{fence}{{.python .snip" + "".join(f" .{c}" for c in classes) + f"}}\n{body}\n{fence}")
+            else:
+                md_parts.append(f"{fence}{info}\n{body}\n{fence}")
             if lang == "python" and "norun" not in classes:
                 last_python = {"code": body, "expect": None, "nocheck": False, "raises": "raises" in classes}
                 lesson.snippets.append(last_python)
@@ -521,6 +525,93 @@ def font_css():
     return "\n".join(css)
 
 
+SITE_URL = "https://carb0ned0.github.io/robotic-brain/"
+ICONS = ROOT / "icons"
+PYODIDE = VENDOR / "pyodide"
+PY_FILES = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"]
+
+
+def project_bundle():
+    """Every text file of the course projects (not caches or demo output), as {relative path: text}."""
+    files = {}
+    for p in sorted(PROJECTS.rglob("*")):
+        rel = p.relative_to(PROJECTS)
+        if p.is_dir() or "__pycache__" in rel.parts or "out" in rel.parts or p.suffix == ".pyc":
+            continue
+        files[rel.as_posix()] = p.read_text("utf-8")
+    return files
+
+
+def favicon_link():
+    svg = (ICONS / "icon.svg").read_text("utf-8").strip()
+    return '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,%s">' % base64.b64encode(svg.encode()).decode()
+
+
+def theme_meta():
+    return ('<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">\n'
+            '<meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">')
+
+
+def manifest(syl):
+    return {
+        "id": "./", "name": syl["course"]["title"], "short_name": "Robot Brain",
+        "description": syl["course"]["subtitle"] + " Lessons, labs, Python and projects that work offline.",
+        "start_url": "./", "scope": "./", "display": "standalone", "display_override": ["standalone", "minimal-ui"],
+        "orientation": "any", "background_color": "#151311", "theme_color": "#ff5a1f",
+        "categories": ["education", "productivity"], "lang": "en", "dir": "ltr",
+        "icons": [
+            {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+            {"src": "icons/mono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome"},
+            {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+        ],
+        "screenshots": [s for s in [
+            {"src": "icons/screen-narrow.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "A lesson with runnable Python"},
+            {"src": "icons/screen-wide.png", "sizes": "2560x1600", "type": "image/png", "form_factor": "wide", "label": "A project workspace with tests"},
+        ] if (ICONS / "png" / s["src"].split("/")[-1]).exists()],
+        "shortcuts": [
+            {"name": "Continue learning", "url": "./#home", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+            {"name": "Python playground", "url": "./#play", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+            {"name": "Flashcard review", "url": "./#review", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+        ],
+    }
+
+
+def write_site(page_site, syl):
+    """out/site: the installable web app (GitHub Pages serves this folder)."""
+    import hashlib
+    import shutil
+    site = OUT / "site"
+    if site.exists():
+        shutil.rmtree(site)
+    (site / "icons").mkdir(parents=True)
+    (site / "py").mkdir()
+    pngs = ICONS / "png"
+    if not (pngs / "icon-512.png").exists():
+        subprocess.run(["node", str(ROOT / "tools" / "icons.js"), str(pngs)], check=True)
+    for f in pngs.glob("*.png"):
+        shutil.copy2(f, site / "icons" / f.name)
+    shutil.copy2(ICONS / "icon.svg", site / "icons" / "icon.svg")
+    for f in PY_FILES:
+        shutil.copy2(PYODIDE / f, site / "py" / f)
+    (site / "index.html").write_text(page_site, "utf-8")
+    (site / "projects.json").write_text(json.dumps(project_bundle(), ensure_ascii=False, separators=(",", ":")), "utf-8")
+    shutil.copy2(SHELL / "pyworker.js", site / "pyworker.js")
+    (site / "manifest.webmanifest").write_text(json.dumps(manifest(syl), indent=1), "utf-8")
+    shell_files = ["index.html", "manifest.webmanifest", "pyworker.js", "projects.json", "icons/icon.svg",
+                   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"]
+    h = hashlib.sha256()
+    for f in shell_files:
+        h.update((site / f).read_bytes())
+    sw = ((SHELL / "sw.js").read_text("utf-8")
+          .replace("{{VERSION}}", h.hexdigest()[:12])
+          .replace("{{PRECACHE}}", json.dumps(["./"] + ["./" + f for f in shell_files])))
+    (site / "sw.js").write_text(sw, "utf-8")
+    (site / ".nojekyll").write_text("", "utf-8")
+    return site
+
+
 def main():
     if "--fill" in sys.argv or "--refill" in sys.argv:
         fill_outputs([a for a in sys.argv[1:] if not a.startswith("--")])
@@ -566,6 +657,9 @@ def main():
         "projReady": sorted(projects_html.keys()),
         "cards": all_cards, "glossary": glossary,
         "built": datetime.date.today().isoformat(),
+        "site": SITE_URL,
+        "pyver": json.loads((PYODIDE / "package.json").read_text("utf-8"))["version"],
+        "pyfiles": [[f, (PYODIDE / f).stat().st_size] for f in PY_FILES],
     }
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -576,6 +670,8 @@ def main():
     for name in labs_present:
         labs_js += (LABS / f"{name}.js").read_text("utf-8") + "\n"
 
+    app_js = (SHELL / "app.js").read_text("utf-8").replace("/*@ENV@*/", (SHELL / "env.js").read_text("utf-8"))
+    editor_js = (VENDOR / "cm6.js").read_text("utf-8").replace("</script", "<\\/script")
     tpl = (SHELL / "template.html").read_text("utf-8")
     page = (tpl.replace("{{TITLE}}", html.escape(syl["course"]["title"]))
                .replace("{{FONT_CSS}}", font_css())
@@ -583,9 +679,22 @@ def main():
                .replace("{{TEMPLATES}}", "\n".join(templates))
                .replace("{{DATA}}", data_json)
                .replace("{{LABS_JS}}", labs_js.replace("</script", "<\\/script"))
-               .replace("{{APP_JS}}", (SHELL / "app.js").read_text("utf-8")))
+               .replace("{{EDITOR_JS}}", editor_js)
+               .replace("{{APP_JS}}", app_js))
+    head_common = theme_meta() + "\n" + favicon_link()
+    page_file = page.replace("{{HEAD}}", head_common)
+    page_site = page.replace("{{HEAD}}", head_common + "\n" +
+                             '<link rel="manifest" href="manifest.webmanifest">\n'
+                             '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
+                             '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+                             '<meta name="mobile-web-app-capable" content="yes">\n'
+                             '<meta name="apple-mobile-web-app-title" content="Robot Brain">\n'
+                             '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+                             '<script>window.BRB_SITE = true;</script>')
     OUT.mkdir(exist_ok=True)
-    (OUT / "course.html").write_text(page, "utf-8")
+    (OUT / "course.html").write_text(page_file, "utf-8")
+    page = page_file
+    site_dir = write_site(page_site, syl)
 
     # ---------- print version ----------
     toc = []
@@ -643,6 +752,7 @@ def main():
     (COURSE_DIR / "START-HERE.txt").write_text(start, "utf-8")
 
     n_lessons = sum(len(v) for v in units.values())
+    print(f"Site: {site_dir} ({sum(f.stat().st_size for f in site_dir.rglob('*') if f.is_file()) // 1048576} MB)")
     print(f"Built course.html ({len(page)//1024} KB), print.html; {n_lessons} lessons, "
           f"{total_words} words, {len(all_cards)} cards, {len(projects_html)} project READMEs, labs: {labs_present}")
 

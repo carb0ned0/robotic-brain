@@ -25,7 +25,7 @@ function unitName(u) { return u.id === 'cap' || u.id === 'car' ? u.title.replace
 
 /* ---------------- storage ---------------- */
 var KEY = 'brb.v1', storeOK = true;
-function blank() { return {v: 1, done: {}, quiz: {}, cards: {}, notes: {}, last: null, start: null, days: []}; }
+function blank() { return {v: 1, done: {}, quiz: {}, cards: {}, notes: {}, tests: {}, last: null, start: null, days: []}; }
 var S = blank();
 try { var raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) { storeOK = false; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storeOK = false; } }
@@ -100,8 +100,8 @@ function mountLabs(root) {
 function robotSVG() {
   var g = function (u, inner) { return '<g class="part" data-u="' + u + '" tabindex="0" role="button">' + inner + '</g>'; };
   return '<svg class="robot" viewBox="0 24 640 344" role="group" aria-label="Robot schematic. Each part is a module of the course.">' +
-  '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="2.6" height="7" fill="#17140f"/></pattern></defs>' +
-  '<ellipse cx="300" cy="360" rx="214" ry="8" fill="#17140f" opacity=".22"/>' +
+  '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-a" width="7" height="7" fill="#fff"/><rect class="hatch-b" width="2.6" height="7" fill="#17140f"/></pattern></defs>' +
+  '<ellipse class="shadow" cx="300" cy="360" rx="214" ry="8" fill="#17140f" opacity=".22"/>' +
   '<path class="st" d="M24 356H616" fill="none"/>' +
   g('m08', '<path class="dash" d="M466 350C510 349 548 347 596 350"/><path class="st" d="M600 352V268" fill="none"/><path class="st f" d="M600 270L636 284L600 298Z"/>') +
   '<rect class="st neutral" x="262" y="146" width="56" height="96" rx="6"/>' +
@@ -167,7 +167,8 @@ function renderSide(cur) {
   var h = '<a class="navl' + (!cur || cur === 'home' ? ' on' : '') + '" href="#home">Home</a>' +
     '<a class="navl' + (cur === 'review' ? ' on' : '') + '" href="#review">Flashcard review<span class="count' + (due ? ' due' : '') + '">' + due + '</span></a>' +
     '<a class="navl' + (cur === 'labs' ? ' on' : '') + '" href="#labs">Interactive labs<span class="count">' + D.labsReady.length + '/' + D.labs.length + '</span></a>' +
-    '<a class="navl' + (cur === 'projects' || (cur && projById[cur]) ? ' on' : '') + '" href="#projects">Projects<span class="count">' + D.projReady.length + '/' + D.projects.length + '</span></a>';
+    '<a class="navl' + (cur === 'projects' || (cur && projById[cur]) ? ' on' : '') + '" href="#projects">Projects<span class="count">' + D.projReady.length + '/' + D.projects.length + '</span></a>' +
+    '<a class="navl' + (cur === 'play' ? ' on' : '') + '" href="#play">Python playground</a>';
   var lastPart = null;
   D.units.forEach(function (u) {
     if (u.part !== lastPart) { lastPart = u.part; var p = partById[u.part]; h += '<p class="ptitle">Part ' + p.num + ': ' + esc(p.title) + '</p>'; }
@@ -182,6 +183,7 @@ function renderSide(cur) {
   });
   h += '<h2>More</h2><a class="navl' + (cur === 'plan' ? ' on' : '') + '" href="#plan">Study plan</a>' +
     '<a class="navl' + (cur === 'glossary' ? ' on' : '') + '" href="#glossary">Glossary<span class="count">' + D.glossary.length + '</span></a>' +
+    '<a class="navl' + (cur === 'notes' ? ' on' : '') + '" href="#notes">Your notes<span class="count">' + Object.keys(S.notes).length + '</span></a>' +
     '<a class="navl' + (cur === 'backup' ? ' on' : '') + '" href="#backup">Progress and backup</a>' +
     '<a class="navl' + (cur === 'settings' ? ' on' : '') + '" href="#settings">Settings</a>';
   side.innerHTML = h;
@@ -256,15 +258,16 @@ function viewHome() {
       '<span class="pg">' + pr.d + ' of ' + pr.n + ' lessons<span class="bar"><i style="width:' + (100 * pr.d / pr.n) + '%"></i></span></span></a>';
   });
   h += '</div></section>';
-  h += '<section class="section"><h2>Studying offline</h2><div class="devices">' +
-    '<div class="card"><h3>' + ICON.laptop + 'Laptop with Python</h3><p>Everything works. Unzip the download, open <code>course.html</code> in your browser and run projects from the <code>projects</code> folder with <code>python check.py p01</code>. Nothing needs installing.</p></div>' +
-    '<div class="card"><h3>' + ICON.browser + 'Any browser</h3><p>Lessons, labs, quizzes, flashcards and notes all run inside this page with no internet. Project instructions are readable here; running them needs Python.</p></div>' +
-    '<div class="card"><h3>' + ICON.phone + 'Phone or tablet</h3><p>Use <code>course.pdf</code>: every lesson, quiz (answers at the end of each lesson) and flashcard, sized for small screens. On Android you can often open this HTML file too.</p></div>' +
-    '</div><p class="notice" style="margin-top:14px">Your progress, quiz answers, notes and flashcard schedule are saved in this browser' + (storeOK ? '' : ' <strong>(storage is blocked here, so progress will not be kept: use Progress and backup)</strong>') +
-    '. When you get a newer version of the course, save it over the old file, or move your progress with a code from <a href="#backup">Progress and backup</a>.</p></section>';
+  h += '<section class="section"><h2>Learn anywhere, offline</h2><div class="devices">' +
+    '<div class="card"><h3>' + ICON.phone + 'Install the app</h3><p>On a phone, tablet or laptop, install the course as an app. Lessons, labs, quizzes, flashcards, Python and every project then work with no internet.</p><div class="inst"></div></div>' +
+    '<div class="card"><h3>' + ICON.browser + 'Code in the app</h3><p>' + (SITE ? 'Run every code example with ▶ Run, experiment in the <a href="#play">Python playground</a>, and build each project in its workspace, with tests that tick off tasks as you finish them.' : 'Lessons, labs, quizzes, flashcards and notes all work in this file. Running code needs the app or the website.') + '</p></div>' +
+    '<div class="card"><h3>' + ICON.laptop + 'Laptop with Python</h3><p>Prefer your own editor? Download a project as a .zip from its workspace (or the whole course from the website) and run <code>python3 check.py p01</code>. Nothing needs installing.</p></div>' +
+    '</div><p class="notice" style="margin-top:14px">Your progress, quiz answers, notes, flashcards and code are saved on this device' + (storeOK ? '' : ' <strong>(storage is blocked here, so progress will not be kept: use Progress and backup)</strong>') +
+    '. Move them to another device with a file from <a href="#backup">Progress and backup</a>.</p></section>';
   h += '<section class="section"><h2>Your 18-week plan</h2><p class="lede">About 6–7 hours a week: three or four lessons, the module’s project, and ten minutes of flashcards most days. In a hurry? Do two modules a week and finish in nine.</p>' + planTable() + '</section></div>';
   main.innerHTML = h;
   wireRobot(main);
+  paintInstall();
   setTitle('');
   after('home');
 }
@@ -368,6 +371,7 @@ function viewLesson(lid) {
   var body = $('#lessonBody');
   body.appendChild(document.getElementById('t-' + lid).content.cloneNode(true));
   enhance(body);
+  enhanceSnips(body, lid);
   $$('.quiz', body).forEach(function (q) { wireQuiz(q, lid); });
   mountLabs(body);
   var ta = $('#notes'), ns = $('#noteState'), timer = null;
@@ -394,11 +398,12 @@ function viewLesson(lid) {
 function viewProjects() {
   var h = '<div class="page"><h1>Projects</h1><p class="lede">Hands-on builds in plain Python (standard library only, nothing to install). Each has starter code with TODOs, tests that tell you when a task is done, a reference solution and a demo that draws your results.</p>' +
     runBox() + '<div class="grid" style="margin-top:22px">' +
-    D.projects.map(function (p) { var u = unitById[p.unit]; return '<a class="card' + (projReady[p.id] ? '' : ' soon') + '" href="#' + p.id + '"><span class="tag">Project ' + pnum(p.id) + ' · ' + esc(unitLabel(u)) + ' · about ' + p.hours + ' h' + (projReady[p.id] ? '' : ' · next updates') + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p></a>'; }).join('') +
+    D.projects.map(function (p) { var u = unitById[p.unit]; return '<a class="card' + (projReady[p.id] ? '' : ' soon') + '" href="#' + p.id + '"><span class="tag">Project ' + pnum(p.id) + ' · ' + esc(unitLabel(u)) + ' · about ' + p.hours + ' h' + (projReady[p.id] ? '' : ' · next updates') + (S.tests[p.id] ? ' · ' + testSummary(p.id) : '') + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p></a>'; }).join('') +
     '</div></div>';
   main.innerHTML = h; setTitle('Projects'); after('projects');
 }
 function runBox() {
+  if (SITE) return '<div class="notice"><strong>Work on projects right here.</strong> Each project has a workspace: edit the starter code, press <em>Run tests</em> to see which tasks pass, and <em>Run demo</em> to draw your results, all offline. <em>Download .zip</em> takes your code to a laptop, where <code>python3 check.py p01</code> runs the same tests.</div>';
   return '<div class="notice"><strong>How to run a project.</strong> Unzip the course on your laptop, open a terminal in the <code>projects</code> folder and run <code>python check.py p01</code> (on macOS and Linux it may be <code>python3</code>; on Windows, <code>py</code>). The checker lists each task as PASS or FAIL. Add <code>--solution</code> to test the reference solution instead of your code.</div>';
 }
 function viewProject(pid) {
@@ -408,7 +413,8 @@ function viewProject(pid) {
     h += '<h1>' + esc(p.title) + '</h1><p class="notice">This project arrives with ' + esc(unitLabel(u)) + ' in a later update. ' + esc(p.desc) + '</p></div></div>';
     main.innerHTML = h; setTitle(p.title); after(pid); return;
   }
-  h += '<div class="meta"><span>Project ' + pnum(pid) + '</span><span>About ' + p.hours + ' hours</span><span>Folder: projects/' + esc(p.dir) + '</span></div>' + runBox() + '<article class="lesson" id="projBody" style="margin-top:20px"></article></div></div>';
+  h += '<div class="meta"><span>Project ' + pnum(pid) + '</span><span>About ' + p.hours + ' hours</span><span>Folder: projects/' + esc(p.dir) + '</span>' + (S.tests[pid] ? '<span>' + testSummary(pid) + '</span>' : '') + '</div>' +
+    (SITE ? '<p><a class="btn orange" href="#' + pid + '/code">Open the workspace' + ICON.arrow + '</a></p>' : '') + runBox() + '<article class="lesson" id="projBody" style="margin-top:20px"></article></div></div>';
   main.innerHTML = h;
   var body = $('#projBody'); body.appendChild(tpl.content.cloneNode(true)); enhance(body);
   setTitle(p.title); after(pid);
@@ -497,14 +503,16 @@ function viewBackup() {
     '<section class="section" style="margin-top:20px"><h2>Your backup code</h2><p>This code holds all your progress, quiz answers, notes and flashcard schedule. Copy it somewhere safe, or paste it into another copy of the course (a newer version, or another device).</p>' +
     '<textarea id="bk" readonly aria-label="Backup code"></textarea><p><button type="button" class="btn" id="bkCopy">Copy code</button></p></section>' +
     '<section class="section"><h2>Restore from a code</h2><p>Pasting a code replaces the progress in this browser.</p><textarea id="rs" aria-label="Paste a backup code"></textarea><p><button type="button" class="btn ghost" id="rsGo">Restore</button> <span id="rsMsg"></span></p></section>' +
+    fullBackupHTML() +
     '<section class="section"><h2>Start over</h2><p>Erase all progress in this browser.</p><p id="resetBox"><button type="button" class="btn ghost" id="reset">Erase progress</button></p></section></div></div>';
   $('#bk').value = encodeState();
+  wireFullBackup();
   $('#bkCopy').addEventListener('click', function () { copyText($('#bk').value, 'Backup code'); });
   $('#rsGo').addEventListener('click', function () {
     try {
       var obj = JSON.parse(decodeURIComponent(escape(atob($('#rs').value.trim()))));
       if (!obj || typeof obj !== 'object' || !obj.done) throw new Error('not a course backup');
-      S = Object.assign(blank(), obj); save(); viewBackup(); toast('Progress restored');
+      S = Object.assign(blank(), obj); if (!S.tests) S.tests = {}; save(); viewBackup(); toast('Progress restored');
     } catch (e) { $('#rsMsg').textContent = 'That code did not work: ' + e.message; }
   });
   $('#reset').addEventListener('click', function () {
@@ -541,6 +549,7 @@ function viewSettings() {
   var h = '<div class="page"><div class="read prefs"><h1>Settings</h1>' +
     '<p class="lede">Make the course comfortable to read. Changes apply straight away and are saved in this browser on this device.</p>' +
     (storeOK ? '' : '<p class="notice">This viewer blocks browser storage, so these settings last only until you close it.</p>') +
+    appBoxHTML() +
     '<div class="preview lesson" aria-label="Preview"><p><strong>Preview.</strong> A robot that knows where it is can plan where to go. The particle filter keeps hundreds of guesses and lets the lidar vote on them.</p>' +
     '<pre><code>weights = [likelihood(scan, p) for p in particles]  # one vote per particle, from the lidar scan</code></pre></div>';
   PREFS.forEach(function (x) {
@@ -552,6 +561,7 @@ function viewSettings() {
   h += '<p><button type="button" class="btn ghost" id="pfReset">Restore defaults</button></p>' +
     '<p class="hint">Settings are separate from your progress: <a href="#backup">Progress and backup</a> does not change them.</p></div></div>';
   main.innerHTML = h;
+  wireAppBox(main);
   $$('.prefs input[type=radio]').forEach(function (inp) {
     inp.addEventListener('change', function () {
       var k = inp.name.slice(3);
@@ -563,6 +573,8 @@ function viewSettings() {
   setTitle('Settings'); after('settings');
 }
 window.addEventListener('storage', function (e) { if (e.key === PKEY) { try { P = JSON.parse(e.newValue || '{}') || {}; } catch (x) { P = {}; } applyPrefs(); } });
+
+/*@ENV@*/
 
 /* ---------------- search ---------------- */
 var index = null;
@@ -620,6 +632,9 @@ function route() {
   if (lessonById[h]) return viewLesson(h);
   if (unitById[h]) return viewUnit(h);
   if (projById[h]) return viewProject(h);
+  if (/^p\d\d\/code$/.test(h) && projById[h.slice(0, 3)] && projReady[h.slice(0, 3)]) return viewWorkspace(h.slice(0, 3));
+  if (h === 'play') return viewPlay();
+  if (h === 'notes') return viewNotes();
   if (h.indexOf('lab-') === 0 && labById[h.slice(4)]) return viewLab(h.slice(4));
   if (h === 'labs') return viewLabs();
   if (h === 'review') return viewReview();

@@ -46,7 +46,7 @@ Run a demo from this folder with `python3 p01_python_toolkit/demo.py`. Add `--so
 9. **Machine learning on robot data** (Module 9, about 6 h). Regression and classification from scratch on sensor data. Folder: `p09_ml/`
 10. **Autograd and MLP** (Module 10, about 7 h). Your own automatic differentiation engine and a lidar obstacle classifier. Folder: `p10_autograd/`
 11. **Robot vision** (Module 11, about 6 h). Find the red box by colour, then train a tiny CNN to recognise shapes. Folder: `p11_vision/`
-12. **Tiny GPT** (Module 12, about 8 h). A BPE tokenizer and a small transformer trained on robot commands. *Arrives in a later update.*
+12. **Tiny GPT** (Module 12, about 8 h). A BPE tokenizer and a small transformer trained on robot commands. Folder: `p12_tiny_gpt/`
 13. **RAG engine** (Module 13, about 6 h). Search and answer questions over a robot manual, with an evaluation harness. *Arrives in a later update.*
 14. **Robot agent** (Module 14, about 7 h). An agent loop with tools, guardrails and evals that drives a simulated robot. *Arrives in a later update.*
 15. **Learning to balance** (Module 15, about 6 h). Q-learning in a gridworld and policy gradients on a cart-pole. *Arrives in a later update.*

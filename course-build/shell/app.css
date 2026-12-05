@@ -342,6 +342,18 @@ math[display=block]{display:block;margin:1em 0;overflow-x:auto;overflow-y:hidden
 .labctl .kgrid input{width:100%;box-sizing:border-box;font:inherit;font-variant-numeric:tabular-nums;padding:4px 6px;border:1px solid var(--line2);border-radius:6px;background:var(--bg);color:var(--ink)}
 .labread{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
 .labread b{color:var(--ink)}
+.labtext{display:block;width:100%;box-sizing:border-box;font:14px/1.5 var(--mono,ui-monospace,monospace);padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;margin:6px 0 4px}
+.toks{margin-top:10px;font:14px/2.1 var(--mono,ui-monospace,monospace);word-break:break-word}
+.toks .tk{display:inline-block;padding:0 3px;margin:0 1px;border-radius:4px;white-space:pre}
+.toks .tk.t0{background:color-mix(in srgb,var(--orange) 16%,transparent)}
+.toks .tk.t1{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.toks .tk.t2{background:color-mix(in srgb,var(--green) 16%,transparent)}
+.toks .tk.t3{background:color-mix(in srgb,var(--yellow) 22%,transparent)}
+.toks .tk.m{font-weight:700}
+.toks .sp,.labnote .sp{color:var(--muted)}
+.labnote{font-size:14px;color:var(--muted);margin-top:8px}
+.labnote code{font-size:13px}
+.labsub{margin:22px 0 6px;font-size:15px}
 input[type=range]{width:100%;height:28px;accent-color:var(--orange);margin:0}
 select,input[type=text],input[type=search],textarea{font:16px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line2);border-radius:9px;padding:9px 11px;min-height:44px;width:100%}
 select:focus,input:focus,textarea:focus{border-color:var(--blue);outline:none}

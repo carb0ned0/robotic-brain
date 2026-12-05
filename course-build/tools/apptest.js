@@ -12,7 +12,8 @@ const PORT = 8765 + Math.floor(Math.random() * 200);
 const URL0 = `http://127.0.0.1:${PORT}/`;
 const args = process.argv.slice(2);
 const shotDir = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : null;
-const allProjects = args.includes('--all-projects');
+const onlyProject = args.includes('--project') ? args[args.indexOf('--project') + 1] : null;
+const allProjects = args.includes('--all-projects') || !!onlyProject;
 let failures = 0;
 const ok = (cond, msg) => { console.log((cond ? '  [ok]   ' : '  [FAIL] ') + msg); if (!cond) failures++; };
 
@@ -134,7 +135,7 @@ const ok = (cond, msg) => { console.log((cond ? '  [ok]   ' : '  [FAIL] ') + msg
     await ctx.setOffline(false);
 
     if (allProjects) {
-      const dirs = await page.evaluate(() => JSON.parse(document.getElementById('data').textContent).projReady);
+      const dirs = (await page.evaluate(() => JSON.parse(document.getElementById('data').textContent).projReady)).filter(p => !onlyProject || p === onlyProject);
       for (const pid of dirs) {
         await page.goto(URL0 + '#' + pid + '/code');
         await page.waitForSelector('#wsTest');

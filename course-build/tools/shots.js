@@ -44,6 +44,7 @@ const SETUP = {
   mapping: async (p) => { await click(p, 'Start'); await p.waitForTimeout(9000); await click(p, 'Pause'); },
   planner: async (p) => { await click(p, 'Race all'); await p.waitForTimeout(2800); },
   fit: async (p) => { await setSelect(p, 'Hold out every third point', 'yes'); await setSlider(p, 'Polynomial degree', 6); await click(p, 'Train'); await p.waitForTimeout(3000); await click(p, 'Pause'); },
+  conv: async (p) => { const b = await p.$('.labcv'); const r = await b.boundingBox(); await p.mouse.move(r.x + r.width * 0.72, r.y + r.height * 0.42); await p.waitForTimeout(200); },
   nn: async (p) => { await click(p, 'Train'); await p.waitForTimeout(4000); await click(p, 'Pause'); },
   diffdrive: async (p) => {
     await setSlider(p, 'Right wheel really bigger by', 0.01);

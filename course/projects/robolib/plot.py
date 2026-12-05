@@ -131,6 +131,15 @@ class Figure:
         self.items.append(("grid", [list(r) for r in cells], x0, y0, cell, low, high, color))
         return self
 
+    def image(self, pixels, x0=0.0, y0=0.0, cell=1.0):
+        """A picture: pixels[row][col] is an (r, g, b) tuple of 0-255 values, or a grey level 0-1.
+
+        Row 0 is the TOP row, as in image files. The picture covers x0..x0+width*cell and
+        y0..y0+height*cell (so with y0=0 its top edge is at y = height * cell).
+        """
+        self.items.append(("image", [list(r) for r in pixels], x0, y0, cell))
+        return self
+
     def robot(self, x, y, heading_rad, size=0.3, color="#ff5a1f", label=None):
         """A triangle marker pointing along heading_rad, size in data units."""
         self.items.append(("robot", x, y, heading_rad, size, color, label))
@@ -167,7 +176,7 @@ class Figure:
             elif k == "circle":
                 xs += [it[1] - it[3], it[1] + it[3]]
                 ys += [it[2] - it[3], it[2] + it[3]]
-            elif k == "grid":
+            elif k in ("grid", "image"):
                 rows = len(it[1])
                 cols = max((len(r) for r in it[1]), default=0)
                 xs += [it[2], it[2] + cols * it[4]]
@@ -212,7 +221,8 @@ class Figure:
             return mt + ph - (v - y0) / (y1 - y0) * ph
 
         e = html.escape
-        out = ['<svg viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s">' % (W, H, e(self.title))]
+        out = ['<svg viewBox="0 0 %d %d" style="max-width:%dpx;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" '
+               'aria-label="%s">' % (W, H, W, e(self.title))]
         out.append('<defs><clipPath id="c%d"><rect x="%d" y="%d" width="%d" height="%d"/></clipPath></defs>' % (id(self) % 100000, ml, mt, pw, ph))
         if self.title:
             out.append('<text x="%d" y="26" class="t">%s</text>' % (ml, e(self.title)))
@@ -246,6 +256,20 @@ class Figure:
                         ya, yb = Y(gy + (r + 1) * cell), Y(gy + r * cell)
                         out.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="rgba(%d,%d,%d,%.3f)"/>'
                                    % (xa, ya, xb - xa + 0.3, yb - ya + 0.3, col[0], col[1], col[2], a))
+            elif k == "image":
+                pix, gx, gy, cell = it[1:]
+                rows = len(pix)
+                for r, row in enumerate(pix):
+                    for c, v in enumerate(row):
+                        if isinstance(v, (int, float)):
+                            g = int(round(255 * max(0.0, min(1.0, v))))
+                            rgb = (g, g, g)
+                        else:
+                            rgb = tuple(int(max(0, min(255, round(x)))) for x in v[:3])
+                        xa, xb = X(gx + c * cell), X(gx + (c + 1) * cell)
+                        ya, yb = Y(gy + (rows - r) * cell), Y(gy + (rows - r - 1) * cell)
+                        out.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="rgb(%d,%d,%d)"/>'
+                                   % (xa, ya, xb - xa + 0.3, yb - ya + 0.3, rgb[0], rgb[1], rgb[2]))
         for it in self.items:
             k = it[0]
             if k == "line":

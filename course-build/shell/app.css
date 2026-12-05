@@ -338,6 +338,8 @@ math[display=block]{display:block;margin:1em 0;overflow-x:auto;overflow-y:hidden
 .labctl label{display:grid;gap:2px;font-size:14px}
 .labctl label .v{font-variant-numeric:tabular-nums;color:var(--muted);float:right}
 .labctl .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;grid-column:1/-1}
+.labctl .kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,72px));gap:4px}
+.labctl .kgrid input{width:100%;box-sizing:border-box;font:inherit;font-variant-numeric:tabular-nums;padding:4px 6px;border:1px solid var(--line2);border-radius:6px;background:var(--bg);color:var(--ink)}
 .labread{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
 .labread b{color:var(--ink)}
 input[type=range]{width:100%;height:28px;accent-color:var(--orange);margin:0}

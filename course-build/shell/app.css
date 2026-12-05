@@ -599,3 +599,20 @@ div.sourceCode{position:relative}
 .note h2{font-size:20px}
 .note .hint{margin:2px 0 8px;color:var(--muted);font-size:13px}
 .ntext{white-space:pre-wrap}
+.srch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.srchcol{border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
+.srchh{font-weight:700;font-size:14px;margin:0 0 6px}
+.srchit{display:grid;grid-template-columns:18px 1fr auto;grid-template-rows:auto 4px;column-gap:6px;row-gap:3px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:5px 6px;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.srchit:hover{background:var(--bg2)}
+.srchit.on{background:color-mix(in srgb,var(--orange) 14%,transparent)}
+.srchit.zero{opacity:.5}
+.srchit .rk{color:var(--muted);font-variant-numeric:tabular-nums}
+.srchit .tt{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.srchit .sc{color:var(--muted);font:12px var(--mono,ui-monospace,monospace)}
+.srchit .bar{grid-column:2/4;height:4px;border-radius:2px;background:var(--line)}
+.srchit .bar i{display:block;height:100%;border-radius:2px;background:var(--muted)}
+.srchcol.c0 .bar i{background:var(--muted)}
+.srchcol.c1 .bar i{background:var(--blue)}
+.srchcol.c2 .bar i{background:var(--orange)}
+.srchdoc:not(:empty){margin-top:10px;border-left:3px solid var(--orange);padding:4px 0 4px 12px;font-size:14.5px}
+.srchdoc p{margin:0}

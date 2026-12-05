@@ -45,6 +45,7 @@ const SETUP = {
   planner: async (p) => { await click(p, 'Race all'); await p.waitForTimeout(2800); },
   fit: async (p) => { await setSelect(p, 'Hold out every third point', 'yes'); await setSlider(p, 'Polynomial degree', 6); await click(p, 'Train'); await p.waitForTimeout(3000); await click(p, 'Pause'); },
   conv: async (p) => { const b = await p.$('.labcv'); const r = await b.boundingBox(); await p.mouse.move(r.x + r.width * 0.72, r.y + r.height * 0.42); await p.waitForTimeout(200); },
+  search: async (p) => { await click(p, 'Typos'); await p.waitForTimeout(150); },
   tokens: async (p) => { await click(p, 'Merge ×10'); await click(p, 'Merge ×10'); await click(p, 'Sample 20 words'); await p.waitForTimeout(200); },
   nn: async (p) => { await click(p, 'Train'); await p.waitForTimeout(4000); await click(p, 'Pause'); },
   diffdrive: async (p) => {
@@ -68,7 +69,7 @@ const SETUP = {
   for (const id of ready) {
     await page.goto('about:blank');
     await page.goto('file://' + IN + '#lab-' + id);
-    await page.waitForSelector('.lab .labcv', { timeout: 5000 });
+    await page.waitForSelector('.lab .labcv, .lab .srch', { timeout: 5000 });
     await page.waitForTimeout(600);
     if (SETUP[id]) await SETUP[id](page);
     else await page.waitForTimeout(2500);

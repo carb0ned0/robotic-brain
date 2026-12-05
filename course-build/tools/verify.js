@@ -148,8 +148,8 @@ async function overflowCulprits(page) {
       if (!b) return { ok: false, why: 'no lab body' };
       const soon = b.querySelector('.lab-soon');
       if (soon) return { ok: false, why: soon.textContent };
-      const vis = Array.from(b.querySelectorAll('canvas,svg')).filter(e => { const r = e.getBoundingClientRect(); return r.width > 50 && r.height > 50; });
-      return { ok: vis.length > 0, why: vis.length ? '' : 'no visible canvas or svg' };
+      const vis = Array.from(b.querySelectorAll('canvas,svg,.srch')).filter(e => { const r = e.getBoundingClientRect(); return r.width > 50 && r.height > 50; });
+      return { ok: vis.length > 0, why: vis.length ? '' : 'no visible canvas, svg or results' };
     });
     const el = page.locator('#main .lab').first();
     const a = await el.screenshot();

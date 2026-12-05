@@ -367,6 +367,7 @@ _CSS = """
 :root{color-scheme:light dark}
 body{margin:0;font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#fff;color:#17140f}
 main{max-width:900px;margin:0 auto;padding:28px 16px 60px}
+pre.log{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(127,127,127,.08);border-radius:8px;padding:10px 12px}
 h1{font-size:34px;line-height:1.1;margin:0 0 8px}
 p{max-width:70ch}
 .fig{border:1px solid #e5dfd7;border-radius:12px;padding:8px;margin:18px 0;background:#fff}
@@ -394,7 +395,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 def save_html(path, figures, title="Report", notes=None, table=None, open_browser=False):
     """Write figures (and optional notes and a table) to a standalone HTML file.
 
-    notes: a string or a list of strings (paragraphs).
+    notes: a string or a list of strings (paragraphs; a note containing newlines is shown as a log block).
     table: a list of rows; the first row is the header.
     Returns the absolute path as a string.
     """
@@ -405,7 +406,11 @@ def save_html(path, figures, title="Report", notes=None, table=None, open_browse
              "<h1>%s</h1>" % e(title)]
     if notes:
         for n in ([notes] if isinstance(notes, str) else notes):
-            parts.append("<p>%s</p>" % e(str(n)))
+            n = str(n)
+            if "\n" in n:            # multi-line notes (logs, transcripts) keep their line breaks
+                parts.append("<pre class='log'>%s</pre>" % e(n))
+            else:
+                parts.append("<p>%s</p>" % e(n))
     if table:
         parts.append("<table><thead><tr>%s</tr></thead><tbody>" % "".join("<th>%s</th>" % e(str(c)) for c in table[0]))
         for row in table[1:]:

@@ -616,3 +616,15 @@ div.sourceCode{position:relative}
 .srchcol.c2 .bar i{background:var(--orange)}
 .srchdoc:not(:empty){margin-top:10px;border-left:3px solid var(--orange);padding:4px 0 4px 12px;font-size:14.5px}
 .srchdoc p{margin:0}
+.agtlog{margin-top:10px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.45;background:var(--bg)}
+.agtlog .al{padding:2px 0;overflow-wrap:anywhere}
+.agtlog .tag{display:inline-block;min-width:56px;margin-right:8px;font:600 11px/1.6 var(--mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.agtlog .task,.agtlog .answer{font-weight:700}
+.agtlog .answer{margin-top:4px}
+.agtlog .say{color:var(--muted)}
+.agtlog .call{font-family:var(--mono,ui-monospace,monospace);font-size:13px}
+.agtlog .err{color:var(--red)}
+.agtlog .blocked{color:var(--orange-d,var(--orange))}
+.agtlog .blocked .tag{color:var(--orange-d,var(--orange))}
+.agtlog .hint{color:var(--muted);font-style:italic}
+.labread .bad{color:var(--red)}

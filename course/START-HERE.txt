@@ -1,6 +1,6 @@
 BUILD A ROBOT BRAIN
 AI and robotics from scratch. Offline, hands-on, deep.
-Version R2, built 04 December 2026
+Version R2, built 05 December 2026
 ======================================================
 
 WHAT IS IN THIS FOLDER

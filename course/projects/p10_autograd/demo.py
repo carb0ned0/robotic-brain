@@ -3,13 +3,13 @@
 Run it from the projects folder:
     python3 p10_autograd/demo.py              uses YOUR engine.py
     python3 p10_autograd/demo.py --solution   uses the reference solution
-Add --open to open the report in your browser automatically. It takes about a minute:
+Add --open to open the report in your browser automatically. It takes one to two minutes:
 your engine builds a graph node for every multiplication, so be patient.
 
 The robot's forward lidar has 16 beams over 120 degrees. The label says whether an obstacle
 lies within 1.2 m in its path. Two models are trained with the same engine:
   * a linear model (MLP with no hidden layer, which is logistic regression), and
-  * an MLP with one hidden layer of 12 tanh units,
+  * an MLP with one hidden layer of 8 tanh units,
 with Adam, mini-batches and early stopping (Tasks 1-8), after a gradient check (Task 9).
 """
 import math
@@ -70,16 +70,16 @@ def main():
     X = prep(X)
     Xtr, ytr, Xva, yva, Xte, yte = X[:600], y[:600], X[600:800], y[600:800], X[800:], y[800:]
 
-    probe = E.MLP(BEAMS, [12, 1], rng=random.Random(1))
+    probe = E.MLP(BEAMS, [8, 1], rng=random.Random(1))
     worst = E.grad_check(lambda: E.bce_loss(probe, Xtr[:5], ytr[:5]), probe.parameters()[:40])   # Task 9
 
     results, curves = {}, {}
-    for name, sizes in [("linear (logistic regression)", [1]), ("MLP, 12 hidden units", [12, 1])]:
+    for name, sizes in [("linear (logistic regression)", [1]), ("MLP, 8 hidden units", [8, 1])]:
         model = E.MLP(BEAMS, sizes, act="tanh", rng=random.Random(2))                           # Task 5
-        opt = E.Adam(model.parameters(), lr=0.02)                                               # Task 7
+        opt = E.Adam(model.parameters(), lr=0.05)                                               # Task 7
         t0 = time.time()
-        hist = E.train(model, Xtr, ytr, E.bce_loss, opt, epochs=40, batch_size=32, rng=random.Random(3),
-                       X_val=Xva, y_val=yva, patience=8)                                        # Tasks 6, 8
+        hist = E.train(model, Xtr, ytr, E.bce_loss, opt, epochs=40, batch_size=16, rng=random.Random(3),
+                       X_val=Xva, y_val=yva, patience=None)                                        # Tasks 6, 8
         results[name] = (model, hist, time.time() - t0, len(model.parameters()))
         curves[name] = hist
         print("trained %s in %.0f s (best epoch %d)" % (name, time.time() - t0, hist["best_epoch"]))
@@ -98,7 +98,7 @@ def main():
         preds[name] = pred
         rows.append([name, str(n_par), str(hist["best_epoch"]), "%.3f" % acc, "%.2f" % prec, "%.2f" % rec, "%.0f s" % secs])
     rows.append(["always 'clear'", "0", "-", "%.3f" % base, "-", "0.00", "-"])
-    mlp_pred = preds["MLP, 12 hidden units"]
+    mlp_pred = preds["MLP, 8 hidden units"]
     lin_pred = preds["linear (logistic regression)"]
     picks = [i for i in range(len(yte)) if yte[i] == 1 and mlp_pred[i] == 1 and lin_pred[i] == 0][:1]
     picks += [i for i in range(len(yte)) if yte[i] == 0 and mlp_pred[i] == 0 and lin_pred[i] == 1][:1]

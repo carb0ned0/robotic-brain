@@ -1,6 +1,6 @@
 BUILD A ROBOT BRAIN
 AI and robotics from scratch. Offline, hands-on, deep.
-Version R2, built 05 December 2026
+Version 1.0, built 05 December 2026
 ======================================================
 
 WHAT IS IN THIS FOLDER
@@ -30,7 +30,26 @@ ON A LAPTOP (WINDOWS, MAC OR LINUX)
      See projects/README.md for more.
 
 
-ON A PHONE OR TABLET
+THE APP (BEST ON A PHONE OR TABLET, WORKS ON LAPTOPS TOO)
+
+  The same course is an app you can install from the website:
+      https://carb0ned0.github.io/robotic-brain/
+  Once installed it works with no internet, and it adds things this folder
+  cannot: Python built in, so you can run every lesson example, write and test
+  the projects, and use a playground, all inside the app.
+
+    Android (Chrome):    open the site, tap "Install the app" (or use the
+                         browser menu: "Install app" / "Add to Home screen").
+    iPhone and iPad:     open the site in Safari, tap Share, then
+                         "Add to Home Screen".
+    Laptop (Chrome/Edge): open the site and click the install icon in the
+                         address bar.
+
+  Open it once while online and wait until Settings says "Python is saved
+  for offline use". After that it needs no connection.
+
+
+ON A PHONE OR TABLET, WITHOUT THE APP
 
   Open course.pdf. It has every lesson, quiz (answers at the end of each
   lesson) and flashcard, sized for small screens.

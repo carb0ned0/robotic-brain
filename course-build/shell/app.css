@@ -628,3 +628,4 @@ div.sourceCode{position:relative}
 .agtlog .blocked .tag{color:var(--orange-d,var(--orange))}
 .agtlog .hint{color:var(--muted);font-style:italic}
 .labread .bad{color:var(--red)}
+.cheatlist{font-size:18px;line-height:1.9}

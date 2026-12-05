@@ -51,7 +51,7 @@ Run a demo from this folder with `python3 p01_python_toolkit/demo.py`. Add `--so
 14. **Robot agent** (Module 14, about 7 h). An agent loop with tools, guardrails and evals that drives a simulated robot. Folder: `p14_agent/`
 15. **Learning to balance** (Module 15, about 6 h). Q-learning in a gridworld and policy gradients on a cart-pole. Folder: `p15_rl/`
 16. **Behaviour cloning on a mini-ROS** (Module 16, about 7 h). Learn to drive from demonstrations, fix it with DAgger, wire it as nodes. Folder: `p16_imitation/`
-17. **Warehouse Rover** (Capstone, about 15 h). Commands in, deliveries out: the whole robot brain, evaluated. *Arrives in a later update.*
+17. **Warehouse Rover** (Capstone, about 15 h). Commands in, deliveries out: the whole robot brain, evaluated. Folder: `p17_capstone/`
 
 ## robolib: shared helpers
 

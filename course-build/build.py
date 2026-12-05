@@ -359,6 +359,25 @@ def load_intros():
     return {k: pandoc(v) for k, v in intros.items()}
 
 
+def load_cheats():
+    """content/cheatsheets.md: one sheet per "## Title {#cs-id}" section. Returns [{id, title, html}]."""
+    path = CONTENT / "cheatsheets.md"
+    if not path.exists():
+        return []
+    sheets, cur = [], None
+    for line in path.read_text("utf-8").split("\n"):
+        m = re.match(r"^## (.+?) \{#(cs-[a-z0-9-]+)\}\s*$", line)
+        if m:
+            cur = {"id": m.group(2), "title": m.group(1), "md": ""}
+            sheets.append(cur)
+        elif cur is not None:
+            cur["md"] += line + "\n"
+    for sh, h in zip(sheets, pandoc_batch([sh["md"] for sh in sheets])):
+        sh["html"] = h
+        del sh["md"]
+    return sheets
+
+
 def load_glossary():
     path = CONTENT / "glossary.md"
     items = []
@@ -622,6 +641,7 @@ def main():
     intros = load_intros()
     projects_html = load_projects(syl)
     glossary = load_glossary()
+    cheats = load_cheats()
 
     all_cards = []
     templates = []
@@ -642,6 +662,8 @@ def main():
             templates.append(f'<template id="t-intro-{u["id"]}">{intros[u["id"]]}</template>')
     for pid, h in projects_html.items():
         templates.append(f'<template id="t-proj-{pid}">{h}</template>')
+    for sh in cheats:
+        templates.append(f'<template id="t-{sh["id"]}">{sh["html"]}</template>')
 
     if check:
         problems = check_snippets(units)
@@ -656,6 +678,7 @@ def main():
         "avail": lesson_meta, "labsReady": labs_present,
         "projReady": sorted(projects_html.keys()),
         "cards": all_cards, "glossary": glossary,
+        "cheats": [[sh["id"], sh["title"]] for sh in cheats],
         "built": datetime.date.today().isoformat(),
         "site": SITE_URL,
         "pyver": json.loads((PYODIDE / "package.json").read_text("utf-8"))["version"],
@@ -721,6 +744,10 @@ def main():
         if p["id"] in projects_html:
             appendix.append(f'<section class="pproj"><p class="pkick">Project {int(p["id"][1:])} · about {p["hours"]} h</p>'
                             f'{projects_html[p["id"]]}</section>')
+    cs = ""
+    if cheats:
+        cs = '<section class="pcheats"><h1>Cheat sheets</h1>' + "".join(
+            f'<section class="pcheat"><h2>{html.escape(sh["title"])}</h2>{sh["html"]}</section>' for sh in cheats) + "</section>"
     gl = ""
     if glossary:
         gl = '<section class="pgloss"><h1>Glossary</h1><dl>' + "".join(
@@ -734,7 +761,7 @@ def main():
                  .replace("{{TOC}}", "<ol class='ptoc'>" + "".join(toc) + "</ol>")
                  .replace("{{BODY}}", "\n".join(body))
                  .replace("{{APPENDIX}}", "\n".join(appendix))
-                 .replace("{{GLOSSARY}}", gl))
+                 .replace("{{GLOSSARY}}", cs + gl))
     (OUT / "print.html").write_text(ppage, "utf-8")
 
     # ---------- generated text files in the course folder ----------
@@ -748,7 +775,8 @@ def main():
     (PROJECTS / "README.md").write_text(readme, "utf-8")
     start = ((CONTENT / "start-here.txt").read_text("utf-8")
              .replace("{{VERSION}}", syl["course"]["version"])
-             .replace("{{DATE}}", datetime.date.today().strftime("%d %B %Y")))
+             .replace("{{DATE}}", datetime.date.today().strftime("%d %B %Y"))
+             .replace("{{SITE_URL}}", SITE_URL))
     (COURSE_DIR / "START-HERE.txt").write_text(start, "utf-8")
 
     n_lessons = sum(len(v) for v in units.values())

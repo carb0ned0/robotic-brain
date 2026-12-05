@@ -46,6 +46,7 @@ const SETUP = {
   fit: async (p) => { await setSelect(p, 'Hold out every third point', 'yes'); await setSlider(p, 'Polynomial degree', 6); await click(p, 'Train'); await p.waitForTimeout(3000); await click(p, 'Pause'); },
   conv: async (p) => { const b = await p.$('.labcv'); const r = await b.boundingBox(); await p.mouse.move(r.x + r.width * 0.72, r.y + r.height * 0.42); await p.waitForTimeout(200); },
   agent: async (p) => { await p.selectOption('.labctl select >> nth=0', '5'); await p.selectOption('.labctl select >> nth=1', 'gullible'); await click(p, 'Run to end'); await p.waitForTimeout(150); },
+  rover: async (p) => { await setSelect(p, 'Speed', '12'); await click(p, 'Two deliveries'); await p.waitForTimeout(500); for (let i = 0; i < 20; i++) { await click(p, 'Person steps in'); if (await p.evaluate(() => /steps in front/.test(document.querySelector('.agtlog').lastElementChild.textContent))) break; await p.waitForTimeout(300); } await p.waitForTimeout(350); await click(p, 'Pause'); await p.waitForTimeout(150); },
   qlearn: async (p) => { await setSelect(p, 'Run speed', 'turbo'); await click(p, 'Run'); await p.waitForTimeout(1200); await click(p, 'Pause'); await setSelect(p, 'Run speed', 'slow'); await click(p, 'Run'); await p.waitForTimeout(700); await click(p, 'Pause'); await p.waitForTimeout(150); },
   search: async (p) => { await click(p, 'Typos'); await p.waitForTimeout(150); },
   tokens: async (p) => { await click(p, 'Merge ×10'); await click(p, 'Merge ×10'); await click(p, 'Sample 20 words'); await p.waitForTimeout(200); },

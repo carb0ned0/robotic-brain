@@ -29,4 +29,7 @@ const OUT = path.resolve(process.argv[3] || path.join(__dirname, '..', 'out', 'c
   await browser.close();
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
   console.log('Wrote ' + OUT);
+  // Chrome sometimes repeats a bookmark title or drops a space in it: put the real heading text back.
+  const fix = require('child_process').spawnSync('python3', [path.join(__dirname, 'fix_outline.py'), IN, OUT], { encoding: 'utf8' });
+  console.log(fix.status === 0 ? fix.stdout.trim() : 'Bookmarks left as Chrome wrote them (needs python3 with pypdf): ' + (fix.stderr || '').trim().split('\n').pop());
 })().catch(e => { console.error(e); process.exit(2); });

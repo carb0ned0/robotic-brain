@@ -2,7 +2,7 @@
   "course": {
     "title": "Build a Robot Brain",
     "subtitle": "AI and robotics from scratch. Offline, hands-on, deep.",
-    "version": "R2"
+    "version": "1.0"
   },
   "parts": [
     {"id": "p1", "num": 1, "title": "Toolkit", "weeks": "Weeks 1–3", "blurb": "Python and the maths every robot and AI system runs on."},

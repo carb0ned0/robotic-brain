@@ -183,6 +183,7 @@ function renderSide(cur) {
   });
   h += '<h2>More</h2><a class="navl' + (cur === 'plan' ? ' on' : '') + '" href="#plan">Study plan</a>' +
     '<a class="navl' + (cur === 'glossary' ? ' on' : '') + '" href="#glossary">Glossary<span class="count">' + D.glossary.length + '</span></a>' +
+    ((D.cheats || []).length ? '<a class="navl' + (cur === 'cheats' ? ' on' : '') + '" href="#cheats">Cheat sheets<span class="count">' + D.cheats.length + '</span></a>' : '') +
     '<a class="navl' + (cur === 'notes' ? ' on' : '') + '" href="#notes">Your notes<span class="count">' + Object.keys(S.notes).length + '</span></a>' +
     '<a class="navl' + (cur === 'backup' ? ' on' : '') + '" href="#backup">Progress and backup</a>' +
     '<a class="navl' + (cur === 'settings' ? ' on' : '') + '" href="#settings">Settings</a>';
@@ -480,7 +481,7 @@ function grade(g) {
 
 /* ---------------- glossary, plan, backup ---------------- */
 function viewGlossary(q0) {
-  main.innerHTML = '<div class="page"><div class="read"><h1>Glossary</h1><p class="lede">Terms from the lessons that are ready. It grows with every update.</p><input type="search" id="gq" placeholder="Filter terms" aria-label="Filter glossary terms"><div class="gl" id="gl"></div></div></div>';
+  main.innerHTML = '<div class="page"><div class="read"><h1>Glossary</h1><p class="lede">' + D.glossary.length + ' terms from across the course, each linked to the module that introduces it.</p><input type="search" id="gq" placeholder="Filter terms" aria-label="Filter glossary terms"><div class="gl" id="gl"></div></div></div>';
   var draw = function () {
     var q = $('#gq').value.trim().toLowerCase();
     var items = D.glossary.filter(function (g) { return !q || g.t.toLowerCase().indexOf(q) >= 0; });
@@ -488,6 +489,25 @@ function viewGlossary(q0) {
   };
   $('#gq').value = q0 || '';
   $('#gq').addEventListener('input', draw); draw(); setTitle('Glossary'); after('glossary');
+}
+function viewCheats(id) {
+  var list = D.cheats || [], h = '<div class="page"><div class="read">';
+  if (id) {
+    var i = list.map(function (c) { return c[0]; }).indexOf(id), tpl = document.getElementById('t-' + id);
+    h += '<p class="crumb"><a href="#cheats">Cheat sheets</a> · ' + (i + 1) + ' of ' + list.length + '</p><h1>' + esc(list[i][1]) + '</h1><div class="cheat" id="cheatBody"></div>';
+    h += '<nav class="pn">' + (i > 0 ? '<a href="#' + list[i - 1][0] + '">← ' + esc(list[i - 1][1]) + '</a>' : '<span></span>') +
+      (i < list.length - 1 ? '<a href="#' + list[i + 1][0] + '">' + esc(list[i + 1][1]) + ' →</a>' : '<span></span>') + '</nav></div></div>';
+    main.innerHTML = h;
+    $('#cheatBody').appendChild(tpl.content.cloneNode(true));
+    enhance($('#cheatBody'));
+    setTitle(list[i][1]);
+  } else {
+    h += '<h1>Cheat sheets</h1><p class="lede">One page per area of the course: the formulas, patterns and commands you will look up again and again.</p><ol class="cheatlist">' +
+      list.map(function (c) { return '<li><a href="#' + c[0] + '">' + esc(c[1]) + '</a></li>'; }).join('') + '</ol></div></div>';
+    main.innerHTML = h;
+    setTitle('Cheat sheets');
+  }
+  after('cheats');
 }
 function viewPlan() {
   main.innerHTML = '<div class="page"><div class="read"><h1>Study plan</h1><p class="lede">18 weeks at about 6–7 hours a week. Your current week is highlighted once you start.</p>' + planTable() +
@@ -586,6 +606,7 @@ function buildIndex() {
   D.projects.forEach(function (p) { index.push({h: p.id, t: 'Project ' + pnum(p.id) + ': ' + p.title, s: 'Project', x: p.desc + ' ' + txt('t-proj-' + p.id)}); });
   D.labs.forEach(function (l) { index.push({h: 'lab-' + l.id, t: l.title, s: 'Lab', x: l.desc}); });
   D.glossary.forEach(function (g) { index.push({h: 'glossary/' + encodeURIComponent(g.t), t: g.t, s: 'Glossary', x: g.d.replace(/<[^>]+>/g, '')}); });
+  (D.cheats || []).forEach(function (c) { index.push({h: c[0], t: c[1], s: 'Cheat sheet', x: txt('t-' + c[0])}); });
 }
 function runSearch(q) {
   var box = $('#qres');
@@ -640,6 +661,8 @@ function route() {
   if (h === 'review') return viewReview();
   if (h === 'projects') return viewProjects();
   if (h === 'glossary') return viewGlossary();
+  if (h === 'cheats') return viewCheats();
+  if (/^cs-[a-z0-9-]+$/.test(h) && (D.cheats || []).some(function (c) { return c[0] === h; })) return viewCheats(h);
   if (h.indexOf('glossary/') === 0) return viewGlossary(h.slice(9));
   if (h === 'backup') return viewBackup();
   if (h === 'settings') return viewSettings();

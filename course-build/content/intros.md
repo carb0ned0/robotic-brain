@@ -336,18 +336,18 @@ Robot learning and foundation models are where much of the industry's investment
 
 ## cap
 
-Time to put the brain together. Your Warehouse Rover takes a typed instruction such as "bring the red box to dock 2", turns it into a plan, localizes itself with a particle filter, plans paths with A*, follows them with a controller, picks and places objects, and refuses unsafe requests. Then you evaluate it properly over twenty scenarios and present it the way a professional would.
+Time to put the brain together. Your Warehouse Rover takes a typed command such as "bring the red tote to dock A, then charge", turns it into jobs, orders them and checks its battery, plans paths with A*, keeps track of where it is with an EKF that fuses wheel odometry, a gyro and landmark sightings, follows its paths with pure pursuit, and stops, waits and replans when a person or a pallet gets in the way. When a command makes no sense, it asks instead of guessing. Then you evaluate it properly on a suite of scenarios, measure what each part is worth, and present it the way a professional would.
 
 **You will learn**
 
 - System design: requirements, components, interfaces and failure handling
-- Integration: making independently built parts work together
-- Evaluation: scenarios, metrics, logging and replay
+- Integration: making independently built parts work together, layer by layer
+- Evaluation: scenarios, metrics, ablations, logging and honest reporting
 - Presenting engineering work: a README, a demo and a write-up
 
 **You will build**
 
-Project 17, the *Warehouse Rover*, with bronze, silver and gold levels. You finish with a portfolio piece you can show employers. The rover lab runs a version of the whole system in your browser.
+Project 17, the *Warehouse Rover*: ten tasks that connect the whole course, scored on eight scenarios, with stretch goals when you want more. You finish with a portfolio piece you can show employers. The rover lab runs a version of the whole system in your browser.
 
 ::: career
 An end-to-end, evaluated system with honest metrics is the strongest portfolio item a junior candidate can have.

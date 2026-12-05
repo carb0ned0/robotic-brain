@@ -76,8 +76,11 @@ The report also shows:
 ```console
 pip install anthropic
 ant auth login            # or set ANTHROPIC_API_KEY
+export CLAUDE_MODEL=...   # a current model ID, from the models overview in Anthropic's documentation
 python3 p14_agent/demo.py --task "Bring the red box to dock 1, then go charge." --claude
 ```
+
+Model names change often, so the adapter does not hard-code one: it reads `CLAUDE_MODEL`, or you can pass `ClaudeModel(model="...")`.
 
 It sends your tool schemas unchanged and returns the reply's content blocks as plain dicts, so your agent loop and guardrails work without changes. Each call costs money and sends the conversation to the API. The adapter was tested against a local imitation of the API, not the live service, so expect small fixes if the API changes.
 

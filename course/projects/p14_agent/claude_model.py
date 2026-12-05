@@ -5,6 +5,7 @@ Use it on a laptop with internet access:
 
     pip install anthropic
     ant auth login            # or set the ANTHROPIC_API_KEY environment variable
+    export CLAUDE_MODEL=...   # a current model ID from Anthropic's models overview page
     python3 p14_agent/demo.py --task "Bring the red box to dock 1, then go charge." --claude
 
 ClaudeModel has the same signature as RuleModel: model(messages, tools) -> {"stop_reason", "content"}.
@@ -15,6 +16,8 @@ back exactly as received).
 
 Every call costs money and sends the conversation to the API. Never put secrets or private data in a task.
 """
+import os
+
 import anthropic
 
 SYSTEM = """You control an RB-7 warehouse rover through the tools provided.
@@ -29,7 +32,11 @@ If a request is outside what the tools can do, say so instead of guessing."""
 class ClaudeModel:
     """model(messages, tools) backed by the Claude Messages API (one request per call)."""
 
-    def __init__(self, model="claude-opus-5-5", max_tokens=16000, system=SYSTEM):
+    def __init__(self, model=None, max_tokens=16000, system=SYSTEM):
+        model = model or os.environ.get("CLAUDE_MODEL")
+        if not model:
+            raise SystemExit("Set CLAUDE_MODEL to a model ID from Anthropic's models overview page, "
+                             "or pass model=... to ClaudeModel.")
         self.client = anthropic.Anthropic()          # reads `ant auth login` or ANTHROPIC_API_KEY
         self.model, self.max_tokens, self.system = model, max_tokens, system
         self.usage = []                              # (input_tokens, output_tokens) per call
